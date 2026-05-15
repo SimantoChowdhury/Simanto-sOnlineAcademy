@@ -1,0 +1,2109 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simanto's Online Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Sora:wght@400;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ════════════════════════════════════════════
+   ROOT VARIABLES
+════════════════════════════════════════════ */
+:root {
+  --primary:#0f3460; --accent:#e94560; --gold:#f5a623;
+  --success:#10b981; --zoom:#2D8CFF; --meet:#00897B;
+  --bkash:#E2136E; --nagad:#F7941D; --rocket:#8B1FA8;
+  --code-green:#00ff88; --code-blue:#58a6ff;
+  --bg:#0b1826; --bg-card:rgba(255,255,255,.04);
+  --border:rgba(255,255,255,.08); --border-hov:rgba(255,255,255,.16);
+  --txt:#f0f4ff; --muted:rgba(255,255,255,.5); --faint:rgba(255,255,255,.2);
+  --fw:264px; --font:'Hind Siliguri',sans-serif;
+  --head:'Sora',sans-serif; --code:'Fira Code',monospace;
+  --r:12px; --r2:18px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--txt);overflow-x:hidden;min-height:100vh}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-family:var(--font)}
+input,select,textarea{font-family:var(--font)}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:3px}
+
+/* ════════════════════════════════════════════
+   SIDEBAR
+════════════════════════════════════════════ */
+.sidebar{
+  position:fixed;left:0;top:0;width:var(--fw);height:100vh;
+  background:linear-gradient(180deg,#050f1c 0%,#091a30 60%,#0c2040 100%);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;z-index:200;
+  transition:transform .3s cubic-bezier(.4,0,.2,1);overflow:hidden;
+}
+.sidebar-logo{
+  display:flex;align-items:center;gap:11px;
+  padding:20px 16px 14px;border-bottom:1px solid var(--border);flex-shrink:0;
+}
+.logo-mark{
+  width:42px;height:42px;border-radius:11px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--accent),var(--gold));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(233,69,96,.35);
+  font-family:var(--head);font-size:20px;font-weight:800;color:#fff;
+}
+.logo-text h2{font-family:var(--head);font-size:14px;font-weight:700;line-height:1.2}
+.logo-text p{font-size:11px;color:var(--gold);margin-top:1px}
+
+/* MODE SWITCHER */
+.mode-sw{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--border);flex-shrink:0}
+.msw{
+  flex:1;padding:7px 5px;border:1px solid var(--border);border-radius:8px;
+  background:transparent;color:var(--muted);font-size:12px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;gap:5px;transition:all .2s;
+}
+.msw.act{background:linear-gradient(135deg,var(--accent),#c73652);border-color:var(--accent);color:#fff;box-shadow:0 3px 10px rgba(233,69,96,.3)}
+.msw.act.code{background:linear-gradient(135deg,#00ff88,#00c4ff);border-color:#00ff88;color:#000}
+
+/* NAV */
+.snav{flex:1;overflow-y:auto;overflow-x:hidden;padding:8px 0}
+.snav::-webkit-scrollbar{width:3px}
+.nlbl{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--faint);padding:10px 16px 4px}
+.ni{
+  display:flex;align-items:center;gap:10px;padding:10px 16px;
+  color:var(--muted);font-size:13px;border-left:3px solid transparent;
+  transition:all .2s;cursor:pointer;user-select:none;
+}
+.ni:hover{background:rgba(255,255,255,.05);color:var(--txt);border-left-color:rgba(255,255,255,.2)}
+.ni.act{background:rgba(233,69,96,.1);color:var(--gold);border-left-color:var(--gold)}
+.ni i{width:17px;text-align:center;font-size:13px}
+.live-dot{
+  margin-left:auto;background:var(--accent);color:#fff;
+  font-size:9px;font-weight:700;padding:2px 6px;border-radius:10px;
+  animation:blink 2s infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.5}}
+.nbadge{margin-left:auto;background:var(--accent);color:#fff;font-size:10px;font-weight:700;min-width:18px;text-align:center;padding:2px 5px;border-radius:9px}
+
+/* FOOTER */
+.sfooter{padding:12px 14px;border-top:1px solid var(--border);flex-shrink:0}
+.admin-open-btn{
+  width:100%;padding:9px;border:1px solid rgba(245,166,35,.3);border-radius:8px;
+  background:rgba(245,166,35,.06);color:var(--gold);font-size:12.5px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;gap:7px;transition:all .2s;margin-bottom:7px;
+}
+.admin-open-btn:hover{background:rgba(245,166,35,.15);box-shadow:0 0 12px rgba(245,166,35,.2)}
+.femail{font-size:10px;color:var(--faint);text-align:center;word-break:break-all}
+
+/* OVERLAY */
+.sb-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:199;backdrop-filter:blur(2px)}
+.sb-overlay.on{display:block}
+
+/* ════════════════════════════════════════════
+   MAIN
+════════════════════════════════════════════ */
+.main{margin-left:var(--fw);min-height:100vh;background:var(--bg)}
+
+/* TOPBAR */
+.topbar{
+  position:sticky;top:0;height:58px;
+  background:rgba(11,24,38,.96);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);padding:0 26px;
+  display:flex;align-items:center;justify-content:space-between;z-index:100;
+}
+.tl{display:flex;align-items:center;gap:12px}
+.hamburger{display:none;background:none;border:none;color:var(--txt);font-size:18px;padding:5px}
+.mtag{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;letter-spacing:.4px}
+.a-tag{background:rgba(233,69,96,.12);color:var(--accent);border:1px solid rgba(233,69,96,.2)}
+.c-tag{background:rgba(0,255,136,.08);color:var(--code-green);border:1px solid rgba(0,255,136,.2)}
+.ptitle{font-family:var(--head);font-size:15px;font-weight:600}
+.tr{display:flex;align-items:center;gap:12px}
+.tclock{font-family:var(--code);font-size:12px;color:var(--muted)}
+
+/* PAGES */
+.pg{padding:26px 30px;animation:pfade .3s ease}
+@keyframes pfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.hidden{display:none!important}
+
+/* ════════════════════════════════════════════
+   BUTTONS
+════════════════════════════════════════════ */
+.btn{
+  display:inline-flex;align-items:center;gap:6px;padding:9px 18px;
+  border:none;border-radius:8px;font-size:13px;font-weight:600;
+  transition:all .2s;white-space:nowrap;cursor:pointer;font-family:var(--font);
+}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.bp{background:var(--accent);color:#fff}
+.bp:hover{background:#c73652;box-shadow:0 4px 14px rgba(233,69,96,.4)}
+.bg2{background:var(--gold);color:#1a1000}
+.bg2:hover{background:#d4851a}
+.bgh{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);color:var(--txt)}
+.bgh:hover{background:rgba(255,255,255,.13)}
+.bz{background:var(--zoom);color:#fff}
+.bz:hover{background:#1a72e0;box-shadow:0 4px 14px rgba(45,140,255,.35)}
+.bm{background:var(--meet);color:#fff}
+.bm:hover{background:#006b62}
+.bc{background:rgba(0,255,136,.08);border:1px solid rgba(0,255,136,.25);color:var(--code-green)}
+.bc:hover{background:rgba(0,255,136,.15)}
+.bcm{background:linear-gradient(135deg,#00ff88,#00c4ff);color:#000;font-weight:700}
+.bcm:hover{box-shadow:0 6px 20px rgba(0,255,136,.35)}
+.bwa{background:#25d366;color:#fff}
+.bda{background:#ef4444;color:#fff}
+.bda:hover{background:#dc2626}
+.bsm{padding:6px 14px;font-size:12px}
+.bxs{padding:4px 10px;font-size:11px}
+.wf{width:100%;justify-content:center}
+.mt8{margin-top:8px} .mt12{margin-top:12px} .mt16{margin-top:16px} .mt20{margin-top:20px}
+.mb10{margin-bottom:10px} .mb16{margin-bottom:16px} .mb20{margin-bottom:20px}
+
+/* ════════════════════════════════════════════
+   CARDS
+════════════════════════════════════════════ */
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);padding:20px;transition:border-color .2s}
+.card:hover{border-color:var(--border-hov)}
+.tc-card{border-color:rgba(0,255,136,.1);background:rgba(0,20,12,.3)}
+.chdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}
+.ctitle{font-family:var(--head);font-size:13.5px;font-weight:700;display:flex;align-items:center;gap:7px}
+.ctitle i{color:var(--gold)}
+
+/* GRID HELPERS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.gsm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* ════════════════════════════════════════════
+   FORMS
+════════════════════════════════════════════ */
+.fi,.fs{
+  width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  border-radius:8px;padding:10px 13px;color:var(--txt);font-size:13px;
+  outline:none;transition:border-color .2s,box-shadow .2s;
+}
+.fi:focus,.fs:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(233,69,96,.1)}
+.fi::placeholder{color:var(--faint)}
+.fs option{background:#0f1f35}
+.fta{resize:vertical;min-height:90px}
+.fl{display:block;font-size:12px;color:var(--muted);margin-bottom:5px;font-weight:500}
+.fstack{display:flex;flex-direction:column;gap:11px}
+.fg{display:flex;flex-direction:column}
+.icopy{display:flex;gap:7px}
+.cpybtn{
+  padding:0 12px;background:rgba(255,255,255,.06);border:1px solid var(--border);
+  border-radius:8px;color:var(--muted);transition:all .2s;
+}
+.cpybtn:hover{background:rgba(255,255,255,.13);color:var(--txt)}
+.hint{font-size:12px;color:var(--muted)}
+
+/* PAGE HEADERS */
+.ph{margin-bottom:22px}
+.phf{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+.ph h2,.phf h2{font-family:var(--head);font-size:22px;font-weight:700;margin-bottom:3px}
+.ph p,.phf p{font-size:13px;color:var(--muted)}
+.tech-title{background:linear-gradient(135deg,var(--code-green),var(--code-blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* ════════════════════════════════════════════
+   ACADEMIC HERO
+════════════════════════════════════════════ */
+.hero-ac{
+  position:relative;
+  background:linear-gradient(135deg,#0f3460 0%,#1a0c40 55%,#0f3460 100%);
+  border-radius:var(--r2);padding:52px 48px;margin-bottom:24px;
+  overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:28px;
+}
+.hero-parts{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hpart{
+  position:absolute;border-radius:50%;
+  background:rgba(233,69,96,.18);animation:fup 7s infinite;
+}
+@keyframes fup{0%{transform:translateY(100%) scale(0);opacity:0}20%{opacity:.5}80%{opacity:.2}100%{transform:translateY(-120px) scale(1.5);opacity:0}}
+.hcont{position:relative;z-index:2;max-width:540px}
+.heyebrow{
+  display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;
+  color:var(--gold);background:rgba(245,166,35,.1);border:1px solid rgba(245,166,35,.25);
+  padding:4px 13px;border-radius:20px;margin-bottom:16px;
+}
+.hdot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pdot 1.5s infinite}
+@keyframes pdot{0%,100%{transform:scale(1)}50%{transform:scale(1.4);opacity:.6}}
+.hcont h1{font-family:var(--head);font-size:40px;font-weight:800;line-height:1.15;margin-bottom:12px}
+.hhigh{background:linear-gradient(135deg,var(--accent),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hcont p{font-size:14px;color:rgba(255,255,255,.65);line-height:1.7;margin-bottom:22px}
+.hact{display:flex;gap:9px;flex-wrap:wrap}
+.hvisual{display:flex;flex-direction:column;gap:10px;position:relative;z-index:2;flex-shrink:0}
+.fcard{
+  background:rgba(255,255,255,.08);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.12);border-radius:8px;
+  padding:11px 16px;font-size:12.5px;font-weight:600;
+  display:flex;align-items:center;gap:7px;
+  animation:floatc 4s ease-in-out infinite;
+}
+.fcard i{color:var(--gold)}
+.fcard:nth-child(2){animation-delay:1.4s}
+.fcard:nth-child(3){animation-delay:2.8s}
+@keyframes floatc{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+/* STATS ROW */
+.srow{display:grid;grid-template-columns:repeat(5,1fr);gap:13px;margin-bottom:22px}
+.sbox{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);
+  padding:18px 14px;display:flex;align-items:center;gap:12px;transition:all .3s;
+}
+.sbox:hover{border-color:var(--border-hov);transform:translateY(-2px)}
+.sico{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.sr{background:rgba(233,69,96,.15);color:var(--accent)}
+.sb{background:rgba(59,130,246,.15);color:#3b82f6}
+.sg{background:rgba(16,185,129,.15);color:var(--success)}
+.so{background:rgba(245,166,35,.15);color:var(--gold)}
+.sp{background:rgba(168,85,247,.15);color:#a855f7}
+.sval{font-family:var(--head);font-size:20px;font-weight:700}
+.slbl{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* SECTION CARDS */
+.sccards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px}
+.sccard{
+  border-radius:var(--r2);padding:26px 22px;cursor:pointer;
+  transition:all .3s;border:1px solid var(--border);overflow:hidden;
+}
+.sccard:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(0,0,0,.3)}
+.acard{background:linear-gradient(135deg,rgba(15,52,96,.85),rgba(10,28,56,.85))}
+.acard:hover{border-color:var(--accent)}
+.ccard{background:linear-gradient(135deg,rgba(13,17,23,.85),rgba(0,25,15,.85));border-color:rgba(0,255,136,.08)}
+.ccard:hover{border-color:var(--code-green)}
+.scico{width:50px;height:50px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:12px}
+.scico.a{background:rgba(233,69,96,.15);color:var(--accent)}
+.scico.c{background:rgba(0,255,136,.1);color:var(--code-green)}
+.sccard h3{font-family:var(--head);font-size:17px;font-weight:700;margin-bottom:7px}
+.sccard p{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+.sctag{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px}
+.sctag.a{background:rgba(233,69,96,.12);color:var(--accent);border:1px solid rgba(233,69,96,.18)}
+.sctag.c{background:rgba(0,255,136,.07);color:var(--code-green);border:1px solid rgba(0,255,136,.18)}
+
+/* ════════════════════════════════════════════
+   SUBJECTS
+════════════════════════════════════════════ */
+.ctabs{display:flex;gap:7px;margin-bottom:18px;flex-wrap:wrap}
+.ctab{
+  padding:7px 16px;border-radius:20px;border:1px solid var(--border);
+  background:transparent;color:var(--muted);font-size:12.5px;font-weight:600;transition:all .2s;
+}
+.ctab.act,.ctab:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.sjgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.sjcard{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);
+  padding:20px 16px;text-align:center;cursor:pointer;transition:all .3s;
+}
+.sjcard:hover{border-color:var(--gold);background:rgba(245,166,35,.05);transform:translateY(-4px);box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.sji{width:50px;height:50px;border-radius:12px;margin:0 auto 11px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.sjcard h3{font-family:var(--head);font-size:13.5px;font-weight:700;margin-bottom:3px}
+.sjcard p{font-size:11.5px;color:var(--muted);margin-bottom:9px}
+.pbar{background:rgba(255,255,255,.08);border-radius:4px;height:4px;overflow:hidden;margin-top:6px}
+.pfill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width 1.2s ease}
+.sjtag{display:inline-block;font-size:10px;padding:2px 7px;border-radius:9px;background:rgba(233,69,96,.1);color:var(--accent);margin-bottom:6px;font-weight:600}
+
+/* ════════════════════════════════════════════
+   LIVE CLASS
+════════════════════════════════════════════ */
+.lgrid{display:grid;grid-template-columns:1.6fr 1fr;gap:20px}
+.lmain,.lside{display:flex;flex-direction:column;gap:18px}
+.lci{
+  display:flex;align-items:center;gap:14px;padding:15px;
+  background:rgba(255,255,255,.03);border:1px solid var(--border);
+  border-radius:var(--r);transition:all .2s;
+}
+.lci:hover{border-color:var(--border-hov);background:rgba(255,255,255,.05)}
+.lcidot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.dotlive{background:var(--accent);box-shadow:0 0 0 3px rgba(233,69,96,.2);animation:pdotlive 1.5s infinite}
+@keyframes pdotlive{0%,100%{box-shadow:0 0 0 3px rgba(233,69,96,.2)}50%{box-shadow:0 0 0 6px rgba(233,69,96,.08)}}
+.dotup{background:var(--gold)}
+.dotsched{background:rgba(255,255,255,.2)}
+.lciinfo{flex:1;min-width:0}
+.lcititle{font-size:13.5px;font-weight:600}
+.lcimeta{font-size:12px;color:var(--muted);margin-top:3px}
+.lciact{display:flex;gap:7px;align-items:center;flex-shrink:0}
+.jtabs{display:flex;gap:7px;margin-bottom:12px}
+.jtab{
+  flex:1;padding:8px;border:1px solid var(--border);border-radius:8px;
+  background:transparent;color:var(--muted);font-size:12px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;gap:5px;transition:all .2s;
+}
+.jtab.act{border-color:var(--accent);background:rgba(233,69,96,.1);color:var(--txt)}
+.jpanel{animation:fin .2s ease}
+@keyframes fin{from{opacity:0}to{opacity:1}}
+.instlist{list-style:none;counter-reset:inst}
+.instlist li{
+  counter-increment:inst;padding:7px 0;border-bottom:1px solid var(--border);
+  font-size:13px;color:var(--muted);display:flex;gap:9px;align-items:flex-start;
+}
+.instlist li:last-child{border-bottom:none}
+.instlist li::before{
+  content:counter(inst);width:19px;height:19px;border-radius:50%;
+  background:rgba(245,166,35,.18);color:var(--gold);font-size:10px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;
+}
+
+/* ════════════════════════════════════════════
+   FILES / NOTES
+════════════════════════════════════════════ */
+.nfilt{display:flex;gap:11px;margin-bottom:20px;flex-wrap:wrap}
+.nfilt .fs{max-width:190px}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.fcard2{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);
+  padding:17px;transition:all .3s;display:flex;flex-direction:column;gap:11px;
+}
+.fcard2:hover{border-color:var(--border-hov);transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.fico{width:46px;height:46px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.fpdf{background:rgba(239,68,68,.15);color:#ef4444}
+.fdoc{background:rgba(59,130,246,.15);color:#3b82f6}
+.fimg{background:rgba(16,185,129,.15);color:var(--success)}
+.fzip{background:rgba(245,166,35,.15);color:var(--gold)}
+.fcod{background:rgba(0,255,136,.1);color:var(--code-green)}
+.fname{font-size:13.5px;font-weight:600;line-height:1.4}
+.fmeta{font-size:11px;color:var(--muted)}
+.fact{display:flex;gap:7px;margin-top:auto}
+
+/* ════════════════════════════════════════════
+   DATA TABLE
+════════════════════════════════════════════ */
+.tbl-wrap{overflow-x:auto}
+.dtbl{width:100%;border-collapse:collapse;font-size:13px}
+.dtbl th{
+  background:rgba(255,255,255,.04);padding:10px 13px;text-align:left;
+  font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;
+  color:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap;
+}
+.dtbl td{padding:11px 13px;border-bottom:1px solid rgba(255,255,255,.04);color:rgba(255,255,255,.85)}
+.dtbl tr:hover td{background:rgba(255,255,255,.03)}
+.grade{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700}
+.gAp{background:rgba(16,185,129,.18);color:#10b981}
+.gA{background:rgba(245,166,35,.18);color:var(--gold)}
+.gC{background:rgba(233,69,96,.18);color:var(--accent)}
+.pzoom{color:var(--zoom);font-size:12px;font-weight:600}
+.pmeet{color:var(--meet);font-size:12px;font-weight:600}
+.slive{color:var(--accent);font-size:12px;font-weight:700}
+.sup{color:var(--gold);font-size:12px;font-weight:600}
+.ssched{color:var(--muted);font-size:12px}
+
+/* ════════════════════════════════════════════
+   NOTICE
+════════════════════════════════════════════ */
+.nitem{
+  display:flex;gap:15px;padding:14px 16px;
+  background:rgba(255,255,255,.03);border-left:3px solid var(--gold);
+  border-radius:0 8px 8px 0;margin-bottom:11px;transition:all .2s;
+}
+.nitem:hover{background:rgba(255,255,255,.05)}
+.nitem.urgent{border-left-color:var(--accent)}
+.ndate{font-size:11px;color:var(--gold);font-weight:600;margin-bottom:3px}
+.ntitle{font-size:14px;font-weight:600}
+.nbody{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.6}
+.npbadge{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;margin-top:5px}
+.npnorm{background:rgba(59,130,246,.12);color:#3b82f6}
+.npimp{background:rgba(245,166,35,.12);color:var(--gold)}
+.npurg{background:rgba(233,69,96,.12);color:var(--accent)}
+
+/* ════════════════════════════════════════════
+   PAYMENT  ← UPGRADED
+════════════════════════════════════════════ */
+.pay-hero{
+  background:linear-gradient(135deg,rgba(15,52,96,.8),rgba(26,10,46,.8));
+  border:1px solid rgba(245,166,35,.2);border-radius:var(--r2);
+  padding:22px 26px;margin-bottom:22px;display:flex;align-items:center;gap:18px;
+}
+.pnbadge{display:flex;align-items:center;gap:13px}
+.pnbadge i{font-size:26px;color:var(--gold)}
+.pnbadge small{font-size:11px;color:var(--muted);display:block}
+.pnbadge strong{font-size:20px;font-family:var(--head);font-weight:700;letter-spacing:.8px}
+.cpnbtn{
+  width:34px;height:34px;border-radius:8px;border:1px solid rgba(245,166,35,.25);
+  background:rgba(245,166,35,.08);color:var(--gold);display:flex;align-items:center;justify-content:center;transition:all .2s;
+}
+.cpnbtn:hover{background:rgba(245,166,35,.2)}
+.pname{font-size:12px;color:var(--muted);margin-top:5px}
+.pmethods{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-bottom:22px}
+.pmc{
+  border-radius:var(--r2);padding:22px 18px;cursor:pointer;
+  transition:all .35s;border:2px solid transparent;
+  display:flex;flex-direction:column;gap:13px;
+}
+.pmc:hover{transform:translateY(-5px)}
+.pmc.bkash{background:linear-gradient(135deg,rgba(226,19,110,.1),rgba(180,8,78,.04));border-color:rgba(226,19,110,.2)}
+.pmc.bkash:hover{border-color:var(--bkash);box-shadow:0 12px 32px rgba(226,19,110,.25)}
+.pmc.nagad{background:linear-gradient(135deg,rgba(247,148,29,.1),rgba(200,98,8,.04));border-color:rgba(247,148,29,.2)}
+.pmc.nagad:hover{border-color:var(--nagad);box-shadow:0 12px 32px rgba(247,148,29,.25)}
+.pmc.rocket{background:linear-gradient(135deg,rgba(139,31,168,.1),rgba(90,10,120,.04));border-color:rgba(139,31,168,.2)}
+.pmc.rocket:hover{border-color:var(--rocket);box-shadow:0 12px 32px rgba(139,31,168,.25)}
+.pbrand{display:flex;align-items:center;gap:11px}
+.plogo{width:46px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;font-family:var(--head);flex-shrink:0}
+.lblogo{background:var(--bkash);color:#fff}
+.nllogo{background:var(--nagad);color:#fff}
+.rllogo{background:var(--rocket);color:#fff;font-size:16px}
+.pbrand h3{font-family:var(--head);font-size:17px;font-weight:700}
+.pbrand p{font-size:12px;color:var(--muted)}
+.pnum{font-family:var(--code);font-size:16px;font-weight:600;letter-spacing:1.2px}
+.ppbtn{
+  width:100%;padding:10px;border:none;border-radius:8px;font-size:13px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;gap:7px;transition:all .2s;
+  font-family:var(--font);
+}
+.ppbtn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.bkbtn{background:var(--bkash);color:#fff}
+.ngbtn{background:var(--nagad);color:#fff}
+.rkbtn{background:var(--rocket);color:#fff}
+.palt{
+  text-align:center;font-size:12px;color:var(--faint);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:5px;transition:color .2s;
+}
+.palt:hover{color:var(--muted)}
+.psteps{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);padding:20px}
+.psteps h4{font-size:14.5px;font-weight:700;margin-bottom:14px}
+.ps{display:flex;gap:13px;padding:11px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.ps:last-child{border-bottom:none}
+.psn{
+  width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;
+  font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.ps p{font-size:13px;color:var(--muted);line-height:1.5}
+.gtext{color:var(--gold);font-weight:700}
+
+/* ════════════════════════════════════════════
+   CONTACT
+════════════════════════════════════════════ */
+.cgrid{display:grid;grid-template-columns:1fr 1.5fr;gap:20px}
+.citems{display:flex;flex-direction:column;gap:9px}
+.citem{
+  display:flex;align-items:center;gap:13px;padding:11px 13px;
+  background:rgba(255,255,255,.03);border-radius:8px;border:1px solid var(--border);
+}
+.ciico{width:38px;height:38px;border-radius:9px;background:rgba(233,69,96,.1);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.citem small{font-size:11px;color:var(--muted);display:block}
+.citem strong{font-size:13.5px;display:block;margin-top:1px}
+
+/* ════════════════════════════════════════════
+   TECH HERO
+════════════════════════════════════════════ */
+.tech-hero{
+  position:relative;background:#0d1117;border-radius:var(--r2);
+  padding:56px 50px;margin-bottom:24px;overflow:hidden;
+  border:1px solid rgba(0,255,136,.1);
+}
+.thbg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.crain{position:absolute;inset:0;font-family:var(--code);font-size:12px;color:rgba(0,255,136,.1);overflow:hidden}
+.crcol{position:absolute;top:-100%;animation:rainf linear infinite;display:flex;flex-direction:column;gap:5px;line-height:1.3}
+@keyframes rainf{to{transform:translateY(120vh)}}
+.thcont{position:relative;z-index:2}
+.tech-eyebrow{
+  display:inline-flex;align-items:center;gap:7px;font-family:var(--code);font-size:12px;
+  color:var(--code-green);background:rgba(0,255,136,.07);border:1px solid rgba(0,255,136,.2);
+  padding:4px 13px;border-radius:6px;margin-bottom:16px;
+}
+.th1{font-family:var(--head);font-size:46px;font-weight:800;line-height:1.1;margin-bottom:12px}
+.tacc{background:linear-gradient(135deg,var(--code-green),var(--code-blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.tech-hero p{font-size:14px;color:rgba(255,255,255,.6);margin-bottom:22px;line-height:1.7}
+
+/* TECH STATS */
+.tstats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:22px}
+.tsbox{background:rgba(0,20,12,.4);border:1px solid rgba(0,255,136,.1);border-radius:var(--r);padding:19px;text-align:center}
+.tsnum{display:block;font-family:var(--head);font-size:26px;font-weight:800;background:linear-gradient(135deg,var(--code-green),var(--code-blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.tslbl{font-size:11px;color:var(--muted);margin-top:3px;display:block}
+
+/* TECH CATS */
+.tcats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.tcat{
+  background:rgba(0,20,12,.4);border:1px solid rgba(0,255,136,.1);
+  border-radius:var(--r);padding:20px 16px;text-align:center;cursor:pointer;transition:all .3s;
+}
+.tcat:hover{border-color:var(--code-green);background:rgba(0,255,136,.06);transform:translateY(-4px)}
+.tcati{font-size:34px;margin-bottom:9px;display:block}
+.tcat h3{font-family:var(--head);font-size:13.5px;font-weight:700;margin-bottom:4px}
+.tcat p{font-size:12px;color:var(--muted)}
+
+/* TECH COURSES */
+.tfrow{display:flex;gap:7px;margin-bottom:20px;flex-wrap:wrap}
+.tftag{
+  padding:6px 14px;border-radius:20px;border:1px solid rgba(0,255,136,.15);
+  background:transparent;color:rgba(0,255,136,.6);font-size:12px;font-weight:600;
+  font-family:var(--code);transition:all .2s;
+}
+.tftag.act,.tftag:hover{background:rgba(0,255,136,.1);border-color:var(--code-green);color:var(--code-green)}
+.tcgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tcc{
+  background:rgba(0,15,10,.4);border:1px solid rgba(0,255,136,.08);
+  border-radius:var(--r);padding:20px;transition:all .3s;cursor:pointer;
+  display:flex;flex-direction:column;gap:11px;
+}
+.tcc:hover{border-color:rgba(0,255,136,.3);background:rgba(0,255,136,.04);transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.tcci{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;background:rgba(0,255,136,.08)}
+.tccn{font-family:var(--head);font-size:15.5px;font-weight:700}
+.tccd{font-size:12px;color:var(--muted);line-height:1.6}
+.tccm{display:flex;gap:8px;flex-wrap:wrap}
+.tcctag{font-family:var(--code);font-size:10.5px;padding:2px 7px;border-radius:4px;background:rgba(0,255,136,.07);color:var(--code-green);border:1px solid rgba(0,255,136,.15)}
+.tcclvl{font-size:11px;padding:2px 8px;border-radius:20px}
+.lvlb{background:rgba(16,185,129,.1);color:var(--success)}
+.lvli{background:rgba(245,166,35,.1);color:var(--gold)}
+.lvla{background:rgba(233,69,96,.1);color:var(--accent)}
+
+/* ════════════════════════════════════════════
+   FACILITIES
+════════════════════════════════════════════ */
+.facgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.faccard{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);padding:20px 16px;transition:all .3s}
+.faccard:hover{border-color:rgba(245,166,35,.3);background:rgba(245,166,35,.03);transform:translateY(-3px)}
+.facco{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:12px}
+.faccard h3{font-size:13.5px;font-weight:700;margin-bottom:6px}
+.faccard p{font-size:12px;color:var(--muted);line-height:1.6}
+
+/* ════════════════════════════════════════════
+   EXAM ITEMS
+════════════════════════════════════════════ */
+.eitem{
+  background:rgba(255,255,255,.03);border:1px solid var(--border);
+  border-radius:8px;padding:13px 15px;margin-bottom:9px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.eititle{font-size:13px;font-weight:600}
+.eimeta{font-size:11.5px;color:var(--muted);margin-top:2px}
+.sbadge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px}
+.sbnew{background:rgba(16,185,129,.12);color:var(--success)}
+.sbup{background:rgba(245,166,35,.12);color:var(--gold)}
+
+/* ════════════════════════════════════════════
+   ADMIN PANEL
+════════════════════════════════════════════ */
+.adm-overlay{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);
+  backdrop-filter:blur(8px);z-index:500;align-items:flex-start;
+  justify-content:center;overflow-y:auto;padding:36px 18px;
+}
+.adm-overlay.on{display:flex}
+.adm-panel{
+  background:#090f1c;border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--r2);width:100%;max-width:800px;overflow:hidden;
+  animation:sld .3s ease;
+}
+@keyframes sld{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:translateY(0)}}
+.adm-hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 26px;background:linear-gradient(135deg,rgba(15,52,96,.9),rgba(8,18,36,.9));
+  border-bottom:1px solid var(--border);
+}
+.adm-hdr h2{font-family:var(--head);font-size:19px;font-weight:700}
+.adm-hdr p{font-size:12px;color:var(--muted);margin-top:2px}
+.adm-tabs{
+  display:flex;padding:0 18px;border-bottom:1px solid var(--border);
+  background:rgba(255,255,255,.02);gap:2px;overflow-x:auto;
+}
+.atab{
+  padding:11px 15px;border:none;border-bottom:2px solid transparent;
+  background:transparent;color:var(--muted);font-size:12.5px;font-weight:600;
+  display:flex;align-items:center;gap:6px;white-space:nowrap;transition:all .2s;
+}
+.atab.act{border-bottom-color:var(--accent);color:var(--txt)}
+.atab:hover{color:var(--txt)}
+.atc{padding:22px 26px}
+.asts{font-family:var(--head);font-size:15px;font-weight:700;margin-bottom:18px;padding-bottom:11px;border-bottom:1px solid var(--border)}
+.udrop{
+  border:2px dashed rgba(255,255,255,.13);border-radius:var(--r);
+  padding:28px;text-align:center;cursor:pointer;transition:all .2s;background:rgba(255,255,255,.02);
+}
+.udrop:hover{border-color:var(--accent);background:rgba(233,69,96,.04)}
+.udrop i{font-size:32px;color:var(--faint);margin-bottom:9px;display:block}
+.udrop p{font-size:13px;color:var(--muted)}
+.udrop span{color:var(--accent);cursor:pointer;font-weight:600}
+.udrop small{display:block;margin-top:5px;font-size:11.5px;color:var(--faint)}
+.adm-ci{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:11px 13px;background:rgba(255,255,255,.03);
+  border:1px solid var(--border);border-radius:8px;margin-bottom:9px;
+}
+.adm-ci-t{font-size:13px;font-weight:600}
+.adm-ci-m{font-size:11.5px;color:var(--muted);margin-top:2px}
+
+/* ════════════════════════════════════════════
+   MODALS
+════════════════════════════════════════════ */
+.mo{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.76);
+  backdrop-filter:blur(6px);z-index:600;align-items:center;justify-content:center;
+}
+.mo.on{display:flex}
+.mdl{
+  background:#0e1c30;border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--r2);padding:26px;width:90%;max-width:450px;
+  position:relative;animation:mi .25s ease;
+}
+@keyframes mi{from{opacity:0;transform:scale(.9) translateY(18px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.mc{
+  position:absolute;top:13px;right:13px;width:30px;height:30px;border-radius:7px;
+  background:rgba(255,255,255,.07);border:none;color:var(--txt);
+  display:flex;align-items:center;justify-content:center;font-size:14px;transition:background .2s;
+}
+.mc:hover{background:var(--accent)}
+.mtitle{font-family:var(--head);font-size:17px;font-weight:700;margin-bottom:2px}
+
+/* ════════════════════════════════════════════
+   TOAST
+════════════════════════════════════════════ */
+.toast{
+  position:fixed;bottom:26px;right:26px;background:var(--success);color:#fff;
+  padding:12px 18px;border-radius:var(--r);font-size:13px;
+  display:flex;align-items:center;gap:9px;
+  box-shadow:0 8px 28px rgba(0,0,0,.35);
+  transform:translateY(80px);opacity:0;
+  transition:all .4s cubic-bezier(.34,1.56,.64,1);
+  z-index:9999;pointer-events:none;
+}
+.toast.on{transform:translateY(0);opacity:1}
+.terr{background:#ef4444}
+.twarn{background:var(--gold);color:#1a1000}
+
+/* ════════════════════════════════════════════
+   CLAUDE BADGE
+════════════════════════════════════════════ */
+.cbadge{
+  position:fixed;bottom:18px;left:50%;transform:translateX(-50%);
+  z-index:150;background:rgba(11,24,38,.95);border:1px solid rgba(255,255,255,.1);
+  border-radius:28px;padding:7px 16px;backdrop-filter:blur(12px);
+  box-shadow:0 4px 18px rgba(0,0,0,.4);transition:all .3s;
+}
+.cbadge:hover{transform:translateX(-50%) translateY(-2px);border-color:rgba(245,166,35,.35);box-shadow:0 8px 26px rgba(0,0,0,.5)}
+.cbi{display:flex;align-items:center;gap:7px}
+.cbico{font-size:14px;background:linear-gradient(135deg,var(--accent),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:glow 4s ease infinite}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 2px rgba(233,69,96,.5))}50%{filter:drop-shadow(0 0 5px rgba(245,166,35,.6))}}
+.cbtxt{font-size:12px;font-weight:700;color:var(--txt);font-family:var(--head)}
+.cbsub{font-size:10px;color:var(--muted)}
+
+/* EMPTY STATE */
+.empty{text-align:center;padding:36px 18px;color:var(--muted)}
+.empty i{font-size:36px;color:var(--faint);margin-bottom:10px;display:block}
+.empty p{font-size:13.5px}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .sjgrid{grid-template-columns:repeat(3,1fr)}
+  .tcgrid{grid-template-columns:repeat(2,1fr)}
+  .facgrid{grid-template-columns:repeat(2,1fr)}
+  .srow{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:900px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.on{transform:translateX(0)}
+  .sb-overlay.on{display:block}
+  .main{margin-left:0}
+  .hamburger{display:flex}
+  .hero-ac{flex-direction:column;padding:32px 24px}
+  .hvisual{display:none}
+  .hcont h1{font-size:30px}
+  .tech-hero{padding:32px 24px}
+  .th1{font-size:34px}
+  .sccards{grid-template-columns:1fr}
+  .g2,.cgrid{grid-template-columns:1fr}
+  .lgrid{grid-template-columns:1fr}
+  .pmethods{grid-template-columns:1fr}
+  .srow{grid-template-columns:repeat(2,1fr)}
+  .tstats{grid-template-columns:repeat(2,1fr)}
+  .tcats{grid-template-columns:repeat(2,1fr)}
+  .pg{padding:18px 16px}
+  .topbar{padding:0 16px}
+}
+@media(max-width:600px){
+  .sjgrid{grid-template-columns:1fr 1fr}
+  .tcgrid,.fgrid{grid-template-columns:1fr}
+  .facgrid,.tcats{grid-template-columns:1fr}
+  .srow{grid-template-columns:1fr 1fr}
+  .hact{flex-direction:column}
+  .hcont h1{font-size:24px}
+  .phf{flex-direction:column;align-items:flex-start;gap:10px}
+  .cbadge{left:auto;right:14px;transform:none}
+  .cbadge:hover{transform:translateY(-2px)}
+  .adm-tabs{gap:0}
+  .atab{padding:9px 11px;font-size:11.5px}
+  .nfilt .fs{max-width:100%;width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ SIDEBAR ══════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">S</div>
+    <div class="logo-text">
+      <h2>Simanto's</h2>
+      <p>Online Academy</p>
+    </div>
+  </div>
+
+  <div class="mode-sw">
+    <button class="msw act" id="msw-ac" onclick="switchMode('academic')">
+      <i class="fas fa-graduation-cap"></i> Academic
+    </button>
+    <button class="msw code" id="msw-cd" onclick="switchMode('coding')">
+      <i class="fas fa-code"></i> Coding
+    </button>
+  </div>
+
+  <!-- ACADEMIC NAV -->
+  <nav class="snav" id="nav-ac">
+    <div class="nlbl">মূল মেনু</div>
+    <div class="ni act" onclick="nav('home')"><i class="fas fa-home"></i><span>ড্যাশবোর্ড</span></div>
+    <div class="ni" onclick="nav('subjects')"><i class="fas fa-book-open"></i><span>বিষয়সমূহ</span></div>
+    <div class="ni" onclick="nav('facilities')"><i class="fas fa-star"></i><span>সুবিধাসমূহ</span></div>
+    <div class="nlbl">ক্লাস</div>
+    <div class="ni" onclick="nav('liveclass')"><i class="fas fa-video"></i><span>লাইভ ক্লাস</span><span class="live-dot">LIVE</span></div>
+    <div class="ni" onclick="nav('schedule')"><i class="fas fa-calendar-alt"></i><span>ক্লাস রুটিন</span></div>
+    <div class="ni" onclick="nav('notes')"><i class="fas fa-file-alt"></i><span>নোটস ও ফাইল</span></div>
+    <div class="nlbl">পরীক্ষা</div>
+    <div class="ni" onclick="nav('exam')"><i class="fas fa-pen-alt"></i><span>পরীক্ষা</span></div>
+    <div class="ni" onclick="nav('results')"><i class="fas fa-trophy"></i><span>রেজাল্ট</span></div>
+    <div class="nlbl">অন্যান্য</div>
+    <div class="ni" onclick="nav('notice')"><i class="fas fa-bell"></i><span>নোটিশ</span><span class="nbadge" id="nbadge">৩</span></div>
+    <div class="ni" onclick="nav('payment')"><i class="fas fa-credit-card"></i><span>পেমেন্ট</span></div>
+    <div class="ni" onclick="nav('contact')"><i class="fas fa-envelope"></i><span>যোগাযোগ</span></div>
+  </nav>
+
+  <!-- CODING NAV -->
+  <nav class="snav hidden" id="nav-cd">
+    <div class="nlbl">Tech Hub</div>
+    <div class="ni act" onclick="nav('techhome')"><i class="fas fa-terminal"></i><span>Tech Dashboard</span></div>
+    <div class="ni" onclick="nav('techcourses')"><i class="fas fa-code"></i><span>All Courses</span></div>
+    <div class="ni" onclick="nav('technotes')"><i class="fas fa-file-code"></i><span>Code Notes</span></div>
+    <div class="ni" onclick="nav('techlive')"><i class="fas fa-video"></i><span>Live Coding</span><span class="live-dot">LIVE</span></div>
+    <div class="nlbl">More</div>
+    <div class="ni" onclick="nav('payment')"><i class="fas fa-credit-card"></i><span>Payment</span></div>
+    <div class="ni" onclick="nav('contact')"><i class="fas fa-envelope"></i><span>Contact</span></div>
+  </nav>
+
+  <div class="sfooter">
+    <button class="admin-open-btn" onclick="openAdmin()">
+      <i class="fas fa-shield-alt"></i> Admin Panel
+    </button>
+    <p class="femail">chowdhurysimanto2004@gmail.com</p>
+  </div>
+</aside>
+
+<div class="sb-overlay" id="sbo" onclick="toggleSB()"></div>
+
+<!-- ══════════════ MAIN ══════════════ -->
+<div class="main" id="main">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="tl">
+      <button class="hamburger" onclick="toggleSB()"><i class="fas fa-bars"></i></button>
+      <span class="mtag a-tag" id="mtag">📚 Academic</span>
+      <span class="ptitle" id="ptitle">ড্যাশবোর্ড</span>
+    </div>
+    <div class="tr">
+      <span class="tclock" id="tclock"></span>
+      <button class="btn bp bsm" onclick="nav('liveclass')"><i class="fas fa-video"></i> Join Class</button>
+    </div>
+  </header>
+
+  <!-- ══ PAGE: HOME ══ -->
+  <div class="pg" id="pg-home">
+    <div class="hero-ac">
+      <div class="hero-parts" id="hparts"></div>
+      <div class="hcont">
+        <div class="heyebrow"><span class="hdot"></span> Online Academy · সেরা শিক্ষকের সেরা পাঠ</div>
+        <h1>Simanto's<br><span class="hhigh">Online Academy</span></h1>
+        <p>SSC · HSC · বিজ্ঞান · গণিত · ইংরেজি — লাইভ ক্লাস, পরীক্ষা ও কোডিং সব এক প্ল্যাটফর্মে।</p>
+        <div class="hact">
+          <button class="btn bp" onclick="nav('liveclass')"><i class="fas fa-play-circle"></i> লাইভ ক্লাসে যোগ দিন</button>
+          <button class="btn bgh" onclick="nav('subjects')"><i class="fas fa-book"></i> বিষয় দেখুন</button>
+          <button class="btn bc" onclick="switchMode('coding')"><i class="fas fa-code"></i> Coding →</button>
+        </div>
+      </div>
+      <div class="hvisual">
+        <div class="fcard"><i class="fas fa-video"></i> Live Now</div>
+        <div class="fcard"><i class="fas fa-users"></i> 150+ Students</div>
+        <div class="fcard"><i class="fas fa-star"></i> 98% Satisfaction</div>
+      </div>
+    </div>
+
+    <div class="srow">
+      <div class="sbox"><div class="sico sr"><i class="fas fa-users"></i></div><div><div class="sval">১৫০+</div><div class="slbl">মোট স্টুডেন্ট</div></div></div>
+      <div class="sbox"><div class="sico sb"><i class="fas fa-book-open"></i></div><div><div class="sval">৮টি</div><div class="slbl">Academic বিষয়</div></div></div>
+      <div class="sbox"><div class="sico sg"><i class="fas fa-video"></i></div><div><div class="sval">৫০০+</div><div class="slbl">ক্লাস সম্পন্ন</div></div></div>
+      <div class="sbox"><div class="sico so"><i class="fas fa-trophy"></i></div><div><div class="sval">৯৮%</div><div class="slbl">সন্তুষ্টি হার</div></div></div>
+      <div class="sbox"><div class="sico sp"><i class="fas fa-code"></i></div><div><div class="sval">১৩+</div><div class="slbl">Tech Courses</div></div></div>
+    </div>
+
+    <div class="sccards">
+      <div class="sccard acard" onclick="nav('subjects')">
+        <div class="scico a"><i class="fas fa-graduation-cap"></i></div>
+        <h3>Academic Section</h3>
+        <p>SSC ও HSC পর্যায়ের সকল বিষয় — পদার্থ, গণিত, রসায়ন, বাংলা, ইংরেজি</p>
+        <span class="sctag a">SSC · HSC</span>
+      </div>
+      <div class="sccard ccard" onclick="switchMode('coding')">
+        <div class="scico c"><i class="fas fa-terminal"></i></div>
+        <h3>Tech / Coding Section</h3>
+        <p>Python, JavaScript, React, Django, AI/ML — আধুনিক প্রযুক্তি শিখুন বাংলায়</p>
+        <span class="sctag c">Programming · Web Dev · AI</span>
+      </div>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <div class="chdr"><span class="ctitle"><i class="fas fa-video"></i> আজকের লাইভ ক্লাস</span><button class="btn bgh bxs" onclick="nav('liveclass')">সব দেখুন</button></div>
+        <div id="home-live" class="mt12"></div>
+      </div>
+      <div class="card">
+        <div class="chdr"><span class="ctitle"><i class="fas fa-bell"></i> সর্বশেষ নোটিশ</span><button class="btn bgh bxs" onclick="nav('notice')">সব দেখুন</button></div>
+        <div id="home-notice" class="mt12"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: SUBJECTS ══ -->
+  <div class="pg hidden" id="pg-subjects">
+    <div class="ph"><h2>📖 একাডেমিক বিষয়সমূহ</h2><p>SSC ও HSC পর্যায়ের যে বিষয়গুলো পড়ানো হয়</p></div>
+    <div class="ctabs">
+      <button class="ctab act" onclick="filtSub('all',this)">সকল</button>
+      <button class="ctab" onclick="filtSub('ssc',this)">SSC (৯ম-১০ম)</button>
+      <button class="ctab" onclick="filtSub('hsc',this)">HSC (১১শ-১২শ)</button>
+      <button class="ctab" onclick="filtSub('junior',this)">জুনিয়র (৬ষ্ঠ-৮ম)</button>
+    </div>
+    <div class="sjgrid" id="subjgrid"></div>
+  </div>
+
+  <!-- ══ PAGE: FACILITIES ══ -->
+  <div class="pg hidden" id="pg-facilities">
+    <div class="ph"><h2>⭐ স্টুডেন্ট ফেসিলিটি</h2><p>আমাদের একাডেমিতে যা যা সুবিধা পাবেন</p></div>
+    <div class="facgrid">
+      <div class="faccard"><div class="facco" style="background:rgba(45,140,255,.14);color:#2D8CFF"><i class="fas fa-video"></i></div><h3>লাইভ ইন্টারেক্টিভ ক্লাস</h3><p>Zoom ও Google Meet-এ লাইভ ক্লাস। রেকর্ডিং পরেও দেখার সুবিধা।</p></div>
+      <div class="faccard"><div class="facco" style="background:rgba(16,185,129,.14);color:#10b981"><i class="fas fa-clipboard-check"></i></div><h3>অনলাইন পরীক্ষা ব্যবস্থা</h3><p>MCQ ও লিখিত পরীক্ষা। পরীক্ষার পরেই রেজাল্ট দেওয়া হয়।</p></div>
+      <div class="faccard"><div class="facco" style="background:rgba(245,166,35,.14);color:#f5a623"><i class="fas fa-file-pdf"></i></div><h3>নোটস ও স্টাডি ম্যাটেরিয়াল</h3><p>বিষয়ভিত্তিক PDF, DOCX ও অ্যাসাইনমেন্ট।</p></div>
+      <div class="faccard"><div class="facco" style="background:rgba(233,69,96,.14);color:#e94560"><i class="fas fa-comments"></i></div><h3>সরাসরি প্রশ্ন করার সুযোগ</h3><p>ক্লাসের মধ্যে ও বাইরে যেকোনো সময় প্রশ্ন করুন।</p></div>
+      <div class="faccard"><div class="facco" style="background:rgba(168,85,247,.14);color:#a855f7"><i class="fas fa-chart-line"></i></div><h3>অগ্রগতি ট্র্যাকিং</h3><p>প্রতিটি পরীক্ষার ফলাফল গার্জিয়ানদের জানানো হয়।</p></div>
+      <div class="faccard"><div class="facco" style="background:rgba(45,140,255,.14);color:#2D8CFF"><i class="fas fa-users"></i></div><h3>গার্জিয়ান কমিউনিকেশন</h3><p>নিয়মিত আপডেট ও সরাসরি যোগাযোগের সুবিধা।</p></div>
+      <div class="faccard"><div class="facco" style="background:rgba(16,185,129,.14);color:#10b981"><i class="fas fa-clock"></i></div><h3>নমনীয় সময়সূচি</h3><p>মিস হলে রেকর্ডিং দেখুন। সুবিধামতো সময়ে ক্লাস করুন।</p></div>
+      <div class="faccard"><div class="facco" style="background:rgba(245,166,35,.14);color:#f5a623"><i class="fas fa-mobile-alt"></i></div><h3>সহজ পেমেন্ট সিস্টেম</h3><p>বিকাশ, নগদ বা রকেটে ঘরে বসে ফি প্রদান।</p></div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: LIVE CLASS ══ -->
+  <div class="pg hidden" id="pg-liveclass">
+    <div class="ph"><h2>🎥 লাইভ ক্লাস</h2><p>Zoom বা Google Meet দিয়ে সরাসরি ক্লাসে যোগ দিন</p></div>
+    <div class="lgrid">
+      <div class="lmain">
+        <div class="card">
+          <div class="chdr"><span class="ctitle"><i class="fas fa-broadcast-tower" style="color:#e94560"></i> নির্ধারিত ক্লাসমূহ</span></div>
+          <div id="live-list" class="mt12"></div>
+        </div>
+        <div class="card">
+          <div class="chdr"><span class="ctitle"><i class="fas fa-sign-in-alt"></i> সরাসরি যোগ দিন</span></div>
+          <div class="jtabs mt12">
+            <button class="jtab act" onclick="switchJTab('jzoom',this)"><i class="fas fa-video" style="color:#2D8CFF"></i> Zoom</button>
+            <button class="jtab" onclick="switchJTab('jmeet',this)"><i class="fab fa-google" style="color:#00897B"></i> Meet</button>
+          </div>
+          <div id="jzoom" class="jpanel"><input class="fi" id="mzoom" placeholder="Zoom লিংক বা Meeting ID..."><button class="btn bz wf mt8" onclick="joinManual('zoom')"><i class="fas fa-video"></i> Zoom-এ যোগ দিন</button></div>
+          <div id="jmeet" class="jpanel hidden"><input class="fi" id="mmeet" placeholder="Meet লিংক বা কোড..."><button class="btn bm wf mt8" onclick="joinManual('meet')"><i class="fab fa-google"></i> Meet-এ যোগ দিন</button></div>
+        </div>
+      </div>
+      <div class="lside">
+        <div class="card">
+          <div class="chdr"><span class="ctitle"><i class="fas fa-share-alt"></i> লিংক শেয়ার করুন</span></div>
+          <p class="hint mt8 mb16">স্টুডেন্টদের ক্লাসে আমন্ত্রণ জানান</p>
+          <label class="fl"><i class="fas fa-video" style="color:#2D8CFF"></i> Zoom লিংক</label>
+          <div class="icopy mb10"><input class="fi" id="szoom" placeholder="Zoom লিংক..."><button class="cpybtn" onclick="cpyVal('szoom')"><i class="fas fa-copy"></i></button></div>
+          <label class="fl"><i class="fab fa-google" style="color:#00897B"></i> Meet লিংক</label>
+          <div class="icopy mb16"><input class="fi" id="smeet" placeholder="Meet লিংক..."><button class="cpybtn" onclick="cpyVal('smeet')"><i class="fas fa-copy"></i></button></div>
+          <button class="btn bg2 wf" onclick="cpyBoth()"><i class="fas fa-paper-plane"></i> উভয় লিংক কপি</button>
+        </div>
+        <div class="card">
+          <div class="chdr"><span class="ctitle"><i class="fas fa-info-circle" style="color:#f5a623"></i> নির্দেশনা</span></div>
+          <ol class="instlist mt12">
+            <li>লিংক ফিল্ডে Zoom বা Meet লিংক লিখুন</li>
+            <li>"যোগ দিন" বোতামে ক্লিক করুন</li>
+            <li>সরাসরি ক্লাসে প্রবেশ করুন</li>
+            <li>মোবাইলে অ্যাপ থাকলে অ্যাপ খুলবে</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: SCHEDULE ══ -->
+  <div class="pg hidden" id="pg-schedule">
+    <div class="ph"><h2>📅 ক্লাস রুটিন</h2><p>সাপ্তাহিক ক্লাস সময়সূচি</p></div>
+    <div class="card">
+      <div class="tbl-wrap">
+        <table class="dtbl">
+          <thead><tr><th>দিন</th><th>বিষয়</th><th>সময়</th><th>শ্রেণী</th><th>প্ল্যাটফর্ম</th><th>অবস্থা</th></tr></thead>
+          <tbody>
+            <tr><td>রবিবার</td><td>পদার্থবিজ্ঞান</td><td>সকাল ১০:০০</td><td>একাদশ-দ্বাদশ</td><td><span class="pzoom"><i class="fas fa-video"></i> Zoom</span></td><td><span class="slive">● লাইভ</span></td></tr>
+            <tr><td>রবিবার</td><td>গণিত</td><td>বিকাল ৩:০০</td><td>নবম-দশম</td><td><span class="pmeet"><i class="fab fa-google"></i> Meet</span></td><td><span class="sup">আসছে</span></td></tr>
+            <tr><td>সোমবার</td><td>রসায়নবিজ্ঞান</td><td>সকাল ১১:০০</td><td>একাদশ-দ্বাদশ</td><td><span class="pzoom"><i class="fas fa-video"></i> Zoom</span></td><td><span class="ssched">নির্ধারিত</span></td></tr>
+            <tr><td>মঙ্গলবার</td><td>বাংলা</td><td>বিকাল ৪:০০</td><td>নবম-দশম</td><td><span class="pmeet"><i class="fab fa-google"></i> Meet</span></td><td><span class="ssched">নির্ধারিত</span></td></tr>
+            <tr><td>বুধবার</td><td>ইংরেজি</td><td>সকাল ১০:০০</td><td>সকল শ্রেণী</td><td><span class="pzoom"><i class="fas fa-video"></i> Zoom</span></td><td><span class="ssched">নির্ধারিত</span></td></tr>
+            <tr><td>বৃহস্পতিবার</td><td>জীববিজ্ঞান</td><td>বিকাল ৩:০০</td><td>একাদশ-দ্বাদশ</td><td><span class="pmeet"><i class="fab fa-google"></i> Meet</span></td><td><span class="ssched">নির্ধারিত</span></td></tr>
+            <tr><td>শুক্রবার</td><td>ICT</td><td>বিকাল ৫:০০</td><td>ষষ্ঠ-অষ্টম</td><td><span class="pzoom"><i class="fas fa-video"></i> Zoom</span></td><td><span class="ssched">নির্ধারিত</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: NOTES ══ -->
+  <div class="pg hidden" id="pg-notes">
+    <div class="ph"><h2>📁 নোটস ও ফাইল</h2><p>বিষয়ভিত্তিক পড়াশোনার ম্যাটেরিয়াল</p></div>
+    <div class="nfilt">
+      <select class="fs" id="nsfilt" onchange="filtNotes()">
+        <option value="all">সকল বিষয়</option>
+        <option>পদার্থবিজ্ঞান</option><option>গণিত</option><option>রসায়ন</option>
+        <option>বাংলা</option><option>ইংরেজি</option><option>ICT</option>
+      </select>
+      <select class="fs" id="ntfilt" onchange="filtNotes()">
+        <option value="all">সব ধরনের ফাইল</option>
+        <option value="pdf">PDF</option><option value="doc">DOCX</option>
+        <option value="img">Image</option><option value="zip">ZIP</option>
+      </select>
+    </div>
+    <div class="fgrid" id="notes-grid"></div>
+  </div>
+
+  <!-- ══ PAGE: EXAM ══ -->
+  <div class="pg hidden" id="pg-exam">
+    <div class="ph"><h2>✏️ পরীক্ষা পরিচালনা</h2><p>নতুন পরীক্ষা তৈরি ও পরিচালনা করুন</p></div>
+    <div class="g2">
+      <div class="card">
+        <div class="chdr"><span class="ctitle"><i class="fas fa-plus-circle"></i> নতুন পরীক্ষা</span></div>
+        <div class="fstack mt16">
+          <div class="fg"><label class="fl">পরীক্ষার নাম</label><input class="fi" id="exname" placeholder="যেমন: মাসিক পরীক্ষা - পদার্থ"></div>
+          <div class="fg"><label class="fl">বিষয়</label>
+            <select class="fs" id="exsub">
+              <option value="">বিষয় নির্বাচন করুন</option>
+              <option>পদার্থবিজ্ঞান</option><option>গণিত</option><option>রসায়ন</option>
+              <option>জীববিজ্ঞান</option><option>বাংলা</option><option>ইংরেজি</option><option>ICT</option>
+            </select>
+          </div>
+          <div class="gsm">
+            <div class="fg"><label class="fl">তারিখ</label><input class="fi" type="date" id="exdate"></div>
+            <div class="fg"><label class="fl">সময়</label><input class="fi" type="time" id="extime"></div>
+          </div>
+          <div class="fg"><label class="fl">পূর্ণমান</label><input class="fi" type="number" id="extotal" placeholder="যেমন: ১০০"></div>
+          <div class="fg"><label class="fl">বিবরণ</label><textarea class="fi fta" id="exdesc" placeholder="পরীক্ষার বিস্তারিত..."></textarea></div>
+          <div class="fg"><label class="fl">পরীক্ষার লিংক</label><input class="fi" id="exlink" placeholder="Zoom/Meet লিংক"></div>
+          <button class="btn bp wf" onclick="createExam()"><i class="fas fa-paper-plane"></i> পরীক্ষা তৈরি করুন</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="chdr"><span class="ctitle"><i class="fas fa-list-alt"></i> পরীক্ষার তালিকা</span></div>
+        <div id="exam-list" class="mt16">
+          <div class="eitem"><div><div class="eititle">মাসিক পরীক্ষা - পদার্থ</div><div class="eimeta">১৭ মে ২০২৬ • পূর্ণমান: ১০০</div></div><span class="sbadge sbup">নির্ধারিত</span></div>
+          <div class="eitem"><div><div class="eititle">সাপ্তাহিক টেস্ট - গণিত</div><div class="eimeta">২০ মে ২০২৬ • পূর্ণমান: ৫০</div></div><span class="sbadge sbup">আসছে</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: RESULTS ══ -->
+  <div class="pg hidden" id="pg-results">
+    <div class="phf"><div><h2>🏆 পরীক্ষার রেজাল্ট</h2><p>স্টুডেন্টদের পরীক্ষার ফলাফল</p></div>
+      <button class="btn bp" onclick="openMo('mo-result')"><i class="fas fa-plus"></i> রেজাল্ট যোগ করুন</button></div>
+    <div class="card">
+      <div class="tbl-wrap">
+        <table class="dtbl">
+          <thead><tr><th>স্টুডেন্ট</th><th>বিষয়</th><th>পরীক্ষা</th><th>নম্বর</th><th>পূর্ণমান</th><th>%</th><th>গ্রেড</th></tr></thead>
+          <tbody id="res-body">
+            <tr><td>রাহেলা বেগম</td><td>পদার্থবিজ্ঞান</td><td>মাসিক পরীক্ষা</td><td>৮৫</td><td>১০০</td><td>৮৫%</td><td><span class="grade gAp">A+</span></td></tr>
+            <tr><td>মো. রফিক</td><td>গণিত</td><td>সাপ্তাহিক</td><td>৩৬</td><td>৫০</td><td>৭২%</td><td><span class="grade gA">A</span></td></tr>
+            <tr><td>সুমাইয়া আক্তার</td><td>বাংলা</td><td>মাসিক পরীক্ষা</td><td>৪৫</td><td>১০০</td><td>৪৫%</td><td><span class="grade gC">C</span></td></tr>
+            <tr><td>তামিম আহমেদ</td><td>ইংরেজি</td><td>মাসিক পরীক্ষা</td><td>৭৮</td><td>১০০</td><td>৭৮%</td><td><span class="grade gAp">A</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: NOTICE ══ -->
+  <div class="pg hidden" id="pg-notice">
+    <div class="phf">
+      <div><h2>🔔 নোটিশ বোর্ড</h2><p>সকল গুরুত্বপূর্ণ ঘোষণা</p></div>
+      <button class="btn bp" onclick="openMo('mo-notice')"><i class="fas fa-plus"></i> নোটিশ যোগ করুন</button>
+    </div>
+    <div id="notice-full"></div>
+  </div>
+
+  <!-- ══ PAGE: PAYMENT ══ -->
+  <div class="pg hidden" id="pg-payment">
+    <div class="ph"><h2>💳 পেমেন্ট</h2><p>মোবাইল ব্যাংকিংয়ে সহজেই টিউশন ফি পরিশোধ করুন</p></div>
+
+    <div class="pay-hero">
+      <div class="pnbadge">
+        <i class="fas fa-mobile-alt"></i>
+        <div><small>পেমেন্ট নম্বর</small><strong>01789-592542</strong></div>
+        <button class="cpnbtn" onclick="cpyPayNum()" title="নম্বর কপি করুন"><i class="fas fa-copy"></i></button>
+      </div>
+      <p class="pname">Simanto Chowdhury (Personal)</p>
+    </div>
+
+    <div class="pmethods">
+      <!-- bKash -->
+      <div class="pmc bkash" onclick="openPayApp('bkash')">
+        <div class="pbrand">
+          <div class="plogo lblogo">b</div>
+          <div><h3>bKash</h3><p>Send Money</p></div>
+        </div>
+        <div class="pnum">01789-592542</div>
+        <button class="ppbtn bkbtn" onclick="event.stopPropagation();openPayApp('bkash')">
+          <i class="fas fa-external-link-alt"></i> bKash অ্যাপ খুলুন
+        </button>
+        <div class="palt" onclick="event.stopPropagation();cpyPayNum()">
+          <i class="fas fa-copy"></i> নম্বর কপি করুন
+        </div>
+      </div>
+
+      <!-- Nagad -->
+      <div class="pmc nagad" onclick="openPayApp('nagad')">
+        <div class="pbrand">
+          <div class="plogo nllogo">N</div>
+          <div><h3>Nagad</h3><p>Send Money</p></div>
+        </div>
+        <div class="pnum">01789-592542</div>
+        <button class="ppbtn ngbtn" onclick="event.stopPropagation();openPayApp('nagad')">
+          <i class="fas fa-external-link-alt"></i> Nagad অ্যাপ খুলুন
+        </button>
+        <div class="palt" onclick="event.stopPropagation();cpyPayNum()">
+          <i class="fas fa-copy"></i> নম্বর কপি করুন
+        </div>
+      </div>
+
+      <!-- Rocket -->
+      <div class="pmc rocket" onclick="openPayApp('rocket')">
+        <div class="pbrand">
+          <div class="plogo rllogo"><i class="fas fa-rocket"></i></div>
+          <div><h3>Rocket</h3><p>Send Money</p></div>
+        </div>
+        <div class="pnum">01789-592542</div>
+        <button class="ppbtn rkbtn" onclick="event.stopPropagation();openPayApp('rocket')">
+          <i class="fas fa-external-link-alt"></i> Rocket অ্যাপ খুলুন
+        </button>
+        <div class="palt" onclick="event.stopPropagation();cpyPayNum()">
+          <i class="fas fa-copy"></i> নম্বর কপি করুন
+        </div>
+      </div>
+    </div>
+
+    <div class="psteps">
+      <h4><i class="fas fa-list-ol" style="color:#f5a623"></i> পেমেন্ট করার নিয়ম</h4>
+      <div class="ps"><span class="psn">১</span><p><strong>বিকাশ / নগদ / রকেট</strong> অ্যাপ খুলুন</p></div>
+      <div class="ps"><span class="psn">২</span><p><strong>Send Money</strong> সিলেক্ট করুন</p></div>
+      <div class="ps"><span class="psn">৩</span><p>নম্বর: <span class="gtext">01789-592542</span></p></div>
+      <div class="ps"><span class="psn">৪</span><p>Reference-এ <strong>আপনার নাম ও মাস</strong> লিখুন</p></div>
+      <div class="ps"><span class="psn">৫</span><p>স্ক্রিনশট পাঠান: <span class="gtext">chowdhurysimanto2004@gmail.com</span></p></div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: CONTACT ══ -->
+  <div class="pg hidden" id="pg-contact">
+    <div class="ph"><h2>📬 যোগাযোগ</h2><p>অভিভাবক ও স্টুডেন্টদের যোগাযোগের মাধ্যম</p></div>
+    <div class="cgrid">
+      <div>
+        <div class="card mb16">
+          <div class="chdr"><span class="ctitle"><i class="fas fa-address-card"></i> যোগাযোগের তথ্য</span></div>
+          <div class="citems mt16">
+            <div class="citem"><div class="ciico"><i class="fas fa-phone"></i></div><div><small>মোবাইল</small><strong>01789-592542</strong></div></div>
+            <div class="citem"><div class="ciico"><i class="fas fa-envelope"></i></div><div><small>ইমেইল</small><strong style="font-size:12.5px">chowdhurysimanto2004@gmail.com</strong></div></div>
+            <div class="citem"><div class="ciico" style="background:rgba(37,211,102,.12);color:#25d366"><i class="fab fa-whatsapp"></i></div><div><small>WhatsApp</small><strong>01789-592542</strong></div></div>
+            <div class="citem"><div class="ciico" style="background:rgba(245,166,35,.12);color:#f5a623"><i class="fas fa-clock"></i></div><div><small>সময়</small><strong>সকাল ৯টা – রাত ৯টা</strong></div></div>
+          </div>
+        </div>
+        <a href="mailto:chowdhurysimanto2004@gmail.com"><button class="btn bp wf mb10"><i class="fas fa-envelope"></i> ইমেইল পাঠান</button></a>
+        <a href="https://wa.me/8801789592542" target="_blank"><button class="btn bwa wf"><i class="fab fa-whatsapp"></i> WhatsApp করুন</button></a>
+      </div>
+      <div class="card">
+        <div class="chdr"><span class="ctitle"><i class="fas fa-paper-plane"></i> বার্তা পাঠান</span></div>
+        <p class="hint mt8 mb16">গার্জিয়ান / অভিভাবকদের মেসেজ ফর্ম</p>
+        <div class="fstack">
+          <input class="fi" id="cn" placeholder="আপনার নাম *">
+          <input class="fi" id="cs" placeholder="ছাত্র/ছাত্রীর নাম *">
+          <input class="fi" id="cp" placeholder="মোবাইল নম্বর *">
+          <input class="fi" type="email" id="ce" placeholder="ইমেইল (ঐচ্ছিক)">
+          <select class="fs" id="csu">
+            <option value="">বিষয় নির্বাচন করুন</option>
+            <option>ভর্তি সংক্রান্ত</option><option>পেমেন্ট সংক্রান্ত</option>
+            <option>পরীক্ষার ফলাফল</option><option>ক্লাস সংক্রান্ত</option><option>অন্যান্য</option>
+          </select>
+          <textarea class="fi fta" id="cmsg" placeholder="আপনার বার্তা *"></textarea>
+          <button class="btn bp wf" onclick="sendContact()"><i class="fas fa-paper-plane"></i> বার্তা পাঠান</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: TECH HOME ══ -->
+  <div class="pg hidden" id="pg-techhome">
+    <div class="tech-hero">
+      <div class="thbg"><div class="crain" id="crain"></div></div>
+      <div class="thcont">
+        <div class="tech-eyebrow"><span style="color:#ffa657">&lt;/&gt;</span> Tech & Programming Division</div>
+        <h1 class="th1">Code. Build. <span class="tacc">Deploy.</span></h1>
+        <p>Python থেকে AI পর্যন্ত — আধুনিক প্রযুক্তি শিখুন, বাংলায় বুঝুন</p>
+        <div class="hact">
+          <button class="btn bcm" onclick="nav('techcourses')"><i class="fas fa-rocket"></i> Explore Courses</button>
+          <button class="btn bgh" onclick="nav('techlive')"><i class="fas fa-video"></i> Live Session</button>
+          <button class="btn bc" onclick="switchMode('academic')">← Academic</button>
+        </div>
+      </div>
+    </div>
+    <div class="tstats">
+      <div class="tsbox"><span class="tsnum">১৩+</span><span class="tslbl">Courses</span></div>
+      <div class="tsbox"><span class="tsnum">50+</span><span class="tslbl">Students</span></div>
+      <div class="tsbox"><span class="tsnum">200+</span><span class="tslbl">Code Sessions</span></div>
+      <div class="tsbox"><span class="tsnum">∞</span><span class="tslbl">Practice Projects</span></div>
+    </div>
+    <div class="tcats">
+      <div class="tcat" onclick="nav('techcourses')"><span class="tcati">🐍</span><h3>Python & Backend</h3><p>Python, Django, Flask</p></div>
+      <div class="tcat" onclick="nav('techcourses')"><span class="tcati">🌐</span><h3>Web Development</h3><p>HTML, CSS, JS, React</p></div>
+      <div class="tcat" onclick="nav('techcourses')"><span class="tcati">⚙️</span><h3>System Languages</h3><p>C, C++, Java</p></div>
+      <div class="tcat" onclick="nav('techcourses')"><span class="tcati">🤖</span><h3>AI & Machine Learning</h3><p>AI, ML, Data Science</p></div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: TECH COURSES ══ -->
+  <div class="pg hidden" id="pg-techcourses">
+    <div class="ph"><h2 class="tech-title">💻 Technical Courses</h2><p>Coding ও Technology বিষয়ক সকল কোর্স</p></div>
+    <div class="tfrow">
+      <button class="tftag act" onclick="filtTC('all',this)">All</button>
+      <button class="tftag" onclick="filtTC('web',this)">Web Dev</button>
+      <button class="tftag" onclick="filtTC('backend',this)">Backend</button>
+      <button class="tftag" onclick="filtTC('system',this)">System</button>
+      <button class="tftag" onclick="filtTC('ai',this)">AI/ML</button>
+    </div>
+    <div class="tcgrid" id="tc-grid"></div>
+  </div>
+
+  <!-- ══ PAGE: TECH NOTES ══ -->
+  <div class="pg hidden" id="pg-technotes">
+    <div class="ph"><h2 class="tech-title">📂 Code Notes & Resources</h2><p>Programming শেখার ম্যাটেরিয়াল ও কোড স্নিপেট</p></div>
+    <div class="nfilt">
+      <select class="fs" id="tnfilt" onchange="filtTN()">
+        <option value="all">সব কোর্স</option>
+        <option>Python</option><option>JavaScript</option><option>React</option><option>C/C++</option><option>Java</option><option>HTML/CSS</option>
+      </select>
+    </div>
+    <div class="fgrid" id="technotes-grid"></div>
+  </div>
+
+  <!-- ══ PAGE: TECH LIVE ══ -->
+  <div class="pg hidden" id="pg-techlive">
+    <div class="ph"><h2 class="tech-title">🔴 Live Coding Session</h2><p>লাইভ কোডিং সেশনে যোগ দিন</p></div>
+    <div class="lgrid">
+      <div class="lmain">
+        <div class="card tc-card">
+          <div class="chdr"><span class="ctitle" style="color:var(--code-green)"><i class="fas fa-terminal"></i> Active Sessions</span></div>
+          <div id="tech-live-list" class="mt12"></div>
+        </div>
+      </div>
+      <div class="lside">
+        <div class="card tc-card">
+          <div class="chdr"><span class="ctitle"><i class="fas fa-sign-in-alt"></i> Join Session</span></div>
+          <div class="jtabs mt12">
+            <button class="jtab act" onclick="switchJTab('tjz',this)"><i class="fas fa-video" style="color:#2D8CFF"></i> Zoom</button>
+            <button class="jtab" onclick="switchJTab('tjm',this)"><i class="fab fa-google" style="color:#00897B"></i> Meet</button>
+          </div>
+          <div id="tjz" class="jpanel"><input class="fi" id="tmzoom" placeholder="Zoom ID or Link..." style="font-family:var(--code)"><button class="btn bz wf mt8" onclick="joinTech('zoom')"><i class="fas fa-video"></i> Join Zoom</button></div>
+          <div id="tjm" class="jpanel hidden"><input class="fi" id="tmmeet" placeholder="Meet link or code..." style="font-family:var(--code)"><button class="btn bm wf mt8" onclick="joinTech('meet')"><i class="fab fa-google"></i> Join Meet</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /main -->
+
+<!-- ══════════════ ADMIN PANEL ══════════════ -->
+<div class="adm-overlay" id="adm">
+  <div class="adm-panel">
+    <div class="adm-hdr">
+      <div><h2><i class="fas fa-shield-alt" style="color:#f5a623"></i> Admin Dashboard</h2><p>Simanto's Online Academy — Control Center</p></div>
+      <button class="mc" onclick="closeAdmin()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="adm-tabs">
+      <button class="atab act" onclick="switchATab('at-live',this)"><i class="fas fa-video"></i> Live Class</button>
+      <button class="atab" onclick="switchATab('at-files',this)"><i class="fas fa-upload"></i> Upload Files</button>
+      <button class="atab" onclick="switchATab('at-courses',this)"><i class="fas fa-book"></i> Courses</button>
+      <button class="atab" onclick="switchATab('at-students',this)"><i class="fas fa-users"></i> Students</button>
+      <button class="atab" onclick="switchATab('at-notice',this)"><i class="fas fa-bell"></i> Notice</button>
+    </div>
+
+    <!-- ADMIN: LIVE CLASS -->
+    <div class="atc" id="at-live">
+      <p class="asts">Live Class Management</p>
+      <div class="fstack">
+        <div class="gsm">
+          <div class="fg"><label class="fl">ক্লাসের শিরোনাম</label><input class="fi" id="a-title" placeholder="যেমন: Chapter 3 - Motion"></div>
+          <div class="fg"><label class="fl">শিক্ষকের নাম</label><input class="fi" id="a-teacher" value="Simanto Chowdhury"></div>
+        </div>
+        <div class="fg"><label class="fl">বিষয়</label>
+          <select class="fs" id="a-sub">
+            <option>পদার্থবিজ্ঞান</option><option>গণিত</option><option>রসায়ন</option>
+            <option>বাংলা</option><option>ইংরেজি</option><option>ICT</option>
+            <option>Python</option><option>JavaScript</option><option>React</option><option>AI/ML</option>
+          </select>
+        </div>
+        <div class="gsm">
+          <div class="fg"><label class="fl">তারিখ</label><input class="fi" type="date" id="a-date"></div>
+          <div class="fg"><label class="fl">সময়</label><input class="fi" type="time" id="a-time"></div>
+        </div>
+        <div class="fg"><label class="fl"><i class="fas fa-video" style="color:#2D8CFF"></i> Zoom Link</label><input class="fi" id="a-zoom" placeholder="https://zoom.us/j/..."></div>
+        <div class="fg"><label class="fl"><i class="fab fa-google" style="color:#00897B"></i> Meet Link</label><input class="fi" id="a-meet" placeholder="https://meet.google.com/..."></div>
+        <div class="fg"><label class="fl">শ্রেণী / ব্যাচ</label><input class="fi" id="a-grade" placeholder="যেমন: SSC 2026 / HSC Batch A"></div>
+        <button class="btn bp wf" onclick="adminAddClass()"><i class="fas fa-plus-circle"></i> ক্লাস যোগ / আপডেট করুন</button>
+      </div>
+      <div id="adm-class-list" class="mt20"></div>
+    </div>
+
+    <!-- ADMIN: FILE UPLOAD -->
+    <div class="atc hidden" id="at-files">
+      <p class="asts">File & Notes Upload</p>
+      <div class="fstack">
+        <div class="gsm">
+          <div class="fg"><label class="fl">ফাইলের নাম</label><input class="fi" id="af-name" placeholder="যেমন: Chapter 1 Notes"></div>
+          <div class="fg"><label class="fl">বিষয় / কোর্স</label>
+            <select class="fs" id="af-sub">
+              <option>পদার্থবিজ্ঞান</option><option>গণিত</option><option>রসায়ন</option>
+              <option>বাংলা</option><option>ইংরেজি</option><option>Python</option>
+              <option>JavaScript</option><option>React</option><option>C/C++</option>
+            </select>
+          </div>
+        </div>
+        <div class="gsm">
+          <div class="fg"><label class="fl">ফাইলের ধরন</label>
+            <select class="fs" id="af-type">
+              <option value="pdf">PDF</option><option value="doc">DOCX</option>
+              <option value="img">Image</option><option value="zip">ZIP</option><option value="cod">Code</option>
+            </select>
+          </div>
+          <div class="fg"><label class="fl">বিবরণ</label><input class="fi" id="af-desc" placeholder="সংক্ষিপ্ত বিবরণ"></div>
+        </div>
+        <div class="fg"><label class="fl">ডাউনলোড লিংক (Google Drive)</label><input class="fi" id="af-link" placeholder="https://drive.google.com/..."></div>
+        <div class="udrop" onclick="document.getElementById('fileinp').click()">
+          <i class="fas fa-cloud-upload-alt"></i>
+          <p>ফাইল এখানে ড্র্যাগ করুন বা <span>ব্রাউজ করুন</span></p>
+          <small>PDF, DOCX, Images, ZIP সমর্থিত</small>
+          <input type="file" id="fileinp" style="display:none" multiple onchange="handleFiles(this)">
+        </div>
+        <button class="btn bp wf" onclick="adminUpload()"><i class="fas fa-upload"></i> ফাইল আপলোড করুন</button>
+      </div>
+      <div id="adm-file-list" class="mt20"></div>
+    </div>
+
+    <!-- ADMIN: COURSES -->
+    <div class="atc hidden" id="at-courses">
+      <p class="asts">Course Management</p>
+      <div class="fstack">
+        <div class="gsm">
+          <div class="fg"><label class="fl">Course Name</label><input class="fi" id="ac-name" placeholder="যেমন: Python Basics"></div>
+          <div class="fg"><label class="fl">Category</label>
+            <select class="fs" id="ac-cat">
+              <option value="web">Web Dev</option><option value="backend">Backend</option>
+              <option value="system">System</option><option value="ai">AI/ML</option>
+            </select>
+          </div>
+        </div>
+        <div class="gsm">
+          <div class="fg"><label class="fl">Level</label>
+            <select class="fs" id="ac-level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+          </div>
+          <div class="fg"><label class="fl">Duration</label><input class="fi" id="ac-dur" placeholder="যেমন: 8 Weeks"></div>
+        </div>
+        <div class="fg"><label class="fl">Description</label><textarea class="fi fta" id="ac-desc" placeholder="কোর্সের বিবরণ..."></textarea></div>
+        <button class="btn bcm wf" onclick="adminAddCourse()"><i class="fas fa-plus"></i> Course যোগ করুন</button>
+      </div>
+    </div>
+
+    <!-- ADMIN: STUDENTS -->
+    <div class="atc hidden" id="at-students">
+      <p class="asts">Student Management</p>
+      <div class="fstack mb20">
+        <div class="gsm">
+          <div class="fg"><label class="fl">স্টুডেন্টের নাম</label><input class="fi" id="as-name" placeholder="পূর্ণ নাম"></div>
+          <div class="fg"><label class="fl">মোবাইল</label><input class="fi" id="as-phone" placeholder="01XXXXXXXXX"></div>
+        </div>
+        <div class="gsm">
+          <div class="fg"><label class="fl">শ্রেণী</label>
+            <select class="fs" id="as-class">
+              <option>SSC 2026</option><option>HSC 2026</option><option>JSC</option><option>Tech Course</option>
+            </select>
+          </div>
+          <div class="fg"><label class="fl">বিষয়</label><input class="fi" id="as-sub" placeholder="বিষয়সমূহ"></div>
+        </div>
+        <button class="btn bp wf" onclick="adminAddStudent()"><i class="fas fa-user-plus"></i> স্টুডেন্ট যোগ করুন</button>
+      </div>
+      <div class="tbl-wrap">
+        <table class="dtbl">
+          <thead><tr><th>#</th><th>নাম</th><th>মোবাইল</th><th>শ্রেণী</th><th>বিষয়</th><th>Action</th></tr></thead>
+          <tbody id="students-body">
+            <tr><td>১</td><td>রাহেলা বেগম</td><td>01700000001</td><td>SSC 2026</td><td>পদার্থ, গণিত</td><td><button class="btn bda bxs" onclick="this.closest('tr').remove()"><i class="fas fa-trash"></i></button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ADMIN: NOTICE -->
+    <div class="atc hidden" id="at-notice">
+      <p class="asts">Notice Management</p>
+      <div class="fstack">
+        <div class="fg"><label class="fl">শিরোনাম</label><input class="fi" id="an-title" placeholder="নোটিশের শিরোনাম"></div>
+        <div class="fg"><label class="fl">বিবরণ</label><textarea class="fi fta" id="an-text" placeholder="নোটিশের বিবরণ..."></textarea></div>
+        <div class="fg"><label class="fl">গুরুত্ব</label>
+          <select class="fs" id="an-pri">
+            <option value="normal">সাধারণ</option><option value="important">গুরুত্বপূর্ণ</option><option value="urgent">জরুরি</option>
+          </select>
+        </div>
+        <button class="btn bg2 wf" onclick="adminNotice()"><i class="fas fa-bell"></i> নোটিশ প্রকাশ করুন</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ MODALS ══════════════ -->
+<div class="mo" id="mo-result">
+  <div class="mdl">
+    <button class="mc" onclick="closeMo('mo-result')"><i class="fas fa-times"></i></button>
+    <p class="mtitle"><i class="fas fa-trophy" style="color:#f5a623"></i> রেজাল্ট যোগ করুন</p>
+    <div class="fstack mt16">
+      <input class="fi" id="rn" placeholder="স্টুডেন্টের নাম">
+      <select class="fs" id="rs"><option>পদার্থবিজ্ঞান</option><option>গণিত</option><option>রসায়ন</option><option>বাংলা</option><option>ইংরেজি</option></select>
+      <input class="fi" id="re" placeholder="পরীক্ষার নাম">
+      <div class="gsm">
+        <input class="fi" id="rm" type="number" placeholder="প্রাপ্ত নম্বর">
+        <input class="fi" id="rt" type="number" placeholder="পূর্ণমান">
+      </div>
+      <button class="btn bp wf" onclick="addResult()"><i class="fas fa-save"></i> সংরক্ষণ করুন</button>
+    </div>
+  </div>
+</div>
+
+<div class="mo" id="mo-notice">
+  <div class="mdl">
+    <button class="mc" onclick="closeMo('mo-notice')"><i class="fas fa-times"></i></button>
+    <p class="mtitle"><i class="fas fa-bell" style="color:#f5a623"></i> নতুন নোটিশ</p>
+    <div class="fstack mt16">
+      <input class="fi" id="nnt" placeholder="নোটিশের শিরোনাম">
+      <textarea class="fi fta" id="nnb" placeholder="বিবরণ..."></textarea>
+      <button class="btn bg2 wf" onclick="addNotice()"><i class="fas fa-paper-plane"></i> যোগ করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <i class="fas fa-check-circle" id="ticon"></i>
+  <span id="tmsg">সফল!</span>
+</div>
+
+<!-- CLAUDE BADGE -->
+<a href="https://claude.ai" target="_blank" class="cbadge" title="Built with Claude AI by Anthropic">
+  <div class="cbi">
+    <span class="cbico">✦</span>
+    <span class="cbtxt">Built with Claude</span>
+    <span class="cbsub">by Anthropic</span>
+  </div>
+</a>
+
+<!-- ══════════════ JAVASCRIPT ══════════════ -->
+<script>
+/* ════ DATA STORE ════ */
+const DB = {
+  liveClasses: [
+    {id:1,title:'পদার্থবিজ্ঞান — Chapter 3: Motion',teacher:'Simanto Chowdhury',subject:'পদার্থবিজ্ঞান',grade:'একাদশ-দ্বাদশ',date:'আজ',time:'সকাল ১০:০০',zoom:'https://zoom.us/j/1234567890',meet:'',status:'live'},
+    {id:2,title:'গণিত — অধ্যায় ৫: ত্রিকোণমিতি',teacher:'Simanto Chowdhury',subject:'গণিত',grade:'নবম-দশম',date:'আজ',time:'বিকাল ৩:০০',zoom:'',meet:'https://meet.google.com/abc-defg-hij',status:'upcoming'},
+    {id:3,title:'রসায়নবিজ্ঞান — অধ্যায় ২',teacher:'Simanto Chowdhury',subject:'রসায়ন',grade:'একাদশ-দ্বাদশ',date:'কাল',time:'সকাল ১১:০০',zoom:'https://zoom.us/j/9876543210',meet:'',status:'scheduled'},
+  ],
+  notices: [
+    {title:'এই সপ্তাহে পদার্থবিজ্ঞান পরীক্ষা',body:'আগামী শুক্রবার বিকাল ৪টায় অনলাইন পরীক্ষা। সকল স্টুডেন্ট প্রস্তুত থাকুন।',date:'১৪ মে ২০২৬',priority:'urgent'},
+    {title:'নতুন ব্যাচ শুরু হচ্ছে',body:'গণিত ও বাংলায় নতুন ব্যাচ ১৮ মে থেকে। আগ্রহীরা যোগাযোগ করুন।',date:'১২ মে ২০২৬',priority:'important'},
+    {title:'মাসিক ফি প্রদানের অনুরোধ',body:'মে মাসের টিউশন ফি ২০ তারিখের মধ্যে বিকাশ/নগদ/রকেটে পাঠান। নম্বর: 01789592542',date:'১০ মে ২০২৬',priority:'normal'},
+  ],
+  notes: [
+    {name:'পদার্থবিজ্ঞান — ১ম অধ্যায় নোটস',subject:'পদার্থবিজ্ঞান',type:'pdf',desc:'Motion ও Newton\'s Laws',date:'১২ মে ২০২৬',link:'#'},
+    {name:'গণিত প্রশ্নব্যাংক ২০২৬',subject:'গণিত',type:'pdf',desc:'SSC গণিত সম্পূর্ণ প্রশ্নব্যাংক',date:'১০ মে ২০২৬',link:'#'},
+    {name:'রসায়ন — অ্যাসাইনমেন্ট ১',subject:'রসায়ন',type:'doc',desc:'পরমাণু গঠন অ্যাসাইনমেন্ট',date:'৮ মে ২০২৬',link:'#'},
+    {name:'বাংলা ব্যাকরণ নোটস',subject:'বাংলা',type:'doc',desc:'সন্ধি, সমাস ও কারক',date:'৫ মে ২০২৬',link:'#'},
+    {name:'ইংরেজি Grammar PDF',subject:'ইংরেজি',type:'pdf',desc:'Tense, Voice & Narration',date:'৩ মে ২০২৬',link:'#'},
+    {name:'ICT চিত্রসমূহ',subject:'ICT',type:'img',desc:'Hardware ও Software চিত্র',date:'১ মে ২০২৬',link:'#'},
+  ],
+  techCourses: [
+    {name:'Python Fundamentals',cat:'backend',icon:'🐍',desc:'Python দিয়ে প্রোগ্রামিং শুরু করুন। Variables, loops, functions থেকে OOP পর্যন্ত।',tags:['Python','Beginner'],level:'Beginner',dur:'8 Weeks'},
+    {name:'C Programming',cat:'system',icon:'⚙️',desc:'C দিয়ে প্রোগ্রামিং-এর ভিত্তি গড়ুন। Pointers, arrays ও memory management।',tags:['C','System'],level:'Beginner',dur:'6 Weeks'},
+    {name:'C++ & OOP',cat:'system',icon:'🔧',desc:'Object-Oriented Programming with C++. Classes, inheritance & polymorphism।',tags:['C++','OOP'],level:'Intermediate',dur:'8 Weeks'},
+    {name:'Java Programming',cat:'system',icon:'☕',desc:'Java দিয়ে enterprise application তৈরি। Spring framework ও Maven।',tags:['Java','Backend'],level:'Intermediate',dur:'10 Weeks'},
+    {name:'HTML & CSS',cat:'web',icon:'🌐',desc:'ওয়েবপেজ তৈরির ভিত্তি। Semantic HTML5, CSS3, Flexbox ও Grid।',tags:['HTML','CSS'],level:'Beginner',dur:'4 Weeks'},
+    {name:'JavaScript ES6+',cat:'web',icon:'⚡',desc:'Modern JavaScript — DOM manipulation, Promises, Async/Await।',tags:['JS','Frontend'],level:'Intermediate',dur:'8 Weeks'},
+    {name:'Node.js & Express',cat:'backend',icon:'🟢',desc:'Server-side JavaScript দিয়ে REST API তৈরি।',tags:['Node.js','API'],level:'Intermediate',dur:'8 Weeks'},
+    {name:'React.js',cat:'web',icon:'⚛️',desc:'Modern React — Hooks, Context API, React Router ও Performance।',tags:['React','SPA'],level:'Advanced',dur:'10 Weeks'},
+    {name:'Django Web Dev',cat:'backend',icon:'🎸',desc:'Python Django দিয়ে full-stack web application তৈরি।',tags:['Django','Python'],level:'Intermediate',dur:'10 Weeks'},
+    {name:'Web Development',cat:'web',icon:'🚀',desc:'HTML → CSS → JS → React — সম্পূর্ণ Web Dev Bootcamp।',tags:['Full Stack','Web'],level:'Beginner',dur:'16 Weeks'},
+    {name:'Artificial Intelligence',cat:'ai',icon:'🤖',desc:'AI concepts, search algorithms ও intelligent systems।',tags:['AI','Theory'],level:'Advanced',dur:'12 Weeks'},
+    {name:'Machine Learning',cat:'ai',icon:'🧠',desc:'Scikit-learn, regression, classification ও neural networks।',tags:['ML','Python'],level:'Advanced',dur:'12 Weeks'},
+  ],
+  techNotes: [
+    {name:'Python Basics — Cheat Sheet',subject:'Python',type:'pdf',desc:'Variables, loops, functions',date:'১৪ মে ২০২৬',link:'#'},
+    {name:'JavaScript DOM Guide',subject:'JavaScript',type:'cod',desc:'DOM manipulation ও Events',date:'১২ মে ২০২৬',link:'#'},
+    {name:'React Hooks Reference',subject:'React',type:'pdf',desc:'useState, useEffect ও Custom Hooks',date:'১০ মে ২০২৬',link:'#'},
+    {name:'C Pointers — Practice Code',subject:'C/C++',type:'cod',desc:'Pointer examples ও exercises',date:'৮ মে ২০২৬',link:'#'},
+    {name:'Java OOP Diagrams',subject:'Java',type:'img',desc:'Class diagrams ও inheritance',date:'৫ মে ২০২৬',link:'#'},
+    {name:'HTML/CSS Project Starter',subject:'HTML/CSS',type:'zip',desc:'Boilerplate project',date:'২ মে ২০২৬',link:'#'},
+  ],
+  subjects: [
+    {name:'পদার্থবিজ্ঞান',class:'SSC/HSC',cat:'ssc',icon:'⚛️',color:'rgba(233,69,96,.15)',progress:85,tag:'বিজ্ঞান'},
+    {name:'গণিত',class:'৬ষ্ঠ–১২শ',cat:'all',icon:'🧮',color:'rgba(59,130,246,.15)',progress:90,tag:'সকল শ্রেণী'},
+    {name:'রসায়নবিজ্ঞান',class:'SSC/HSC',cat:'ssc',icon:'🧪',color:'rgba(16,185,129,.15)',progress:75,tag:'বিজ্ঞান'},
+    {name:'জীববিজ্ঞান',class:'SSC/HSC',cat:'hsc',icon:'🌿',color:'rgba(245,166,35,.15)',progress:70,tag:'বিজ্ঞান'},
+    {name:'বাংলা',class:'৩য়–১২শ',cat:'all',icon:'📝',color:'rgba(139,31,168,.15)',progress:95,tag:'সকল শ্রেণী'},
+    {name:'ইংরেজি',class:'৩য়–১২শ',cat:'all',icon:'🔤',color:'rgba(233,69,96,.15)',progress:88,tag:'সকল শ্রেণী'},
+    {name:'ICT',class:'৬ষ্ঠ–১২শ',cat:'hsc',icon:'💻',color:'rgba(45,140,255,.15)',progress:80,tag:'প্রযুক্তি'},
+    {name:'ভূগোল ও পরিবেশ',class:'নবম-দশম',cat:'ssc',icon:'🌏',color:'rgba(16,185,129,.15)',progress:65,tag:'SSC'},
+  ]
+};
+
+/* ════ NAV & MODE ════ */
+const pageTitles = {
+  home:'ড্যাশবোর্ড',subjects:'বিষয়সমূহ',facilities:'সুবিধাসমূহ',
+  liveclass:'লাইভ ক্লাস',schedule:'ক্লাস রুটিন',notes:'নোটস ও ফাইল',
+  exam:'পরীক্ষা',results:'রেজাল্ট',notice:'নোটিশ বোর্ড',payment:'পেমেন্ট',contact:'যোগাযোগ',
+  techhome:'Tech Dashboard',techcourses:'Technical Courses',technotes:'Code Notes',techlive:'Live Coding'
+};
+
+let currentMode = 'academic';
+let currentPage = 'home';
+
+function nav(page) {
+  document.querySelectorAll('.pg').forEach(p => p.classList.add('hidden'));
+  const el = document.getElementById('pg-' + page);
+  if (el) el.classList.remove('hidden');
+
+  document.querySelectorAll('.ni').forEach(n => n.classList.remove('act'));
+  document.querySelectorAll('.ni').forEach(n => {
+    if (n.getAttribute('onclick') && n.getAttribute('onclick').includes("'"+page+"'")) n.classList.add('act');
+  });
+
+  document.getElementById('ptitle').textContent = pageTitles[page] || page;
+  currentPage = page;
+
+  if (window.innerWidth <= 900) {
+    document.getElementById('sidebar').classList.remove('on');
+    document.getElementById('sbo').classList.remove('on');
+  }
+
+  if (page === 'home') renderHome();
+  if (page === 'subjects') renderSubjects('all');
+  if (page === 'notes') renderNotes();
+  if (page === 'liveclass') renderLiveClasses();
+  if (page === 'notice') renderNoticeFull();
+  if (page === 'techcourses') renderTechCourses('all');
+  if (page === 'technotes') renderTechNotes();
+  if (page === 'techhome') buildCodeRain();
+  if (page === 'techlive') renderTechLive();
+}
+
+function switchMode(mode) {
+  currentMode = mode;
+  document.getElementById('nav-ac').classList.toggle('hidden', mode !== 'academic');
+  document.getElementById('nav-cd').classList.toggle('hidden', mode === 'academic');
+  document.getElementById('msw-ac').classList.toggle('act', mode === 'academic');
+  document.getElementById('msw-cd').classList.toggle('act', mode === 'coding');
+
+  const mtag = document.getElementById('mtag');
+  if (mode === 'academic') {
+    mtag.textContent = '📚 Academic';
+    mtag.className = 'mtag a-tag';
+    nav('home');
+  } else {
+    mtag.textContent = '💻 Coding';
+    mtag.className = 'mtag c-tag';
+    nav('techhome');
+  }
+}
+
+function toggleSB() {
+  document.getElementById('sidebar').classList.toggle('on');
+  document.getElementById('sbo').classList.toggle('on');
+}
+
+/* ════ CLOCK ════ */
+function updateClock() {
+  const now = new Date();
+  document.getElementById('tclock').textContent =
+    now.toLocaleTimeString('bn-BD', {hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}
+setInterval(updateClock, 1000); updateClock();
+
+/* ════ PARTICLES ════ */
+function buildParticles() {
+  const c = document.getElementById('hparts');
+  if (!c) return;
+  for (let i = 0; i < 12; i++) {
+    const d = document.createElement('div');
+    d.className = 'hpart';
+    const sz = 30 + Math.random() * 80;
+    d.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;
+      animation-delay:${Math.random()*7}s;animation-duration:${5+Math.random()*5}s`;
+    c.appendChild(d);
+  }
+}
+
+/* ════ CODE RAIN ════ */
+function buildCodeRain() {
+  const c = document.getElementById('crain');
+  if (!c || c.children.length > 0) return;
+  const chars = '01{};=></>const function return if else import from class def for while';
+  for (let i = 0; i < 18; i++) {
+    const col = document.createElement('div');
+    col.className = 'crcol';
+    col.style.cssText = `left:${i*5.5}%;animation-duration:${6+Math.random()*8}s;animation-delay:-${Math.random()*8}s`;
+    let txt = '';
+    for (let j = 0; j < 20; j++) {
+      const w = chars.split(' ');
+      txt += w[Math.floor(Math.random()*w.length)] + '<br>';
+    }
+    col.innerHTML = txt;
+    c.appendChild(col);
+  }
+}
+
+/* ════ RENDER HOME ════ */
+function renderHome() {
+  buildParticles();
+  const hl = document.getElementById('home-live');
+  if (hl) {
+    hl.innerHTML = DB.liveClasses.slice(0,3).map(c => `
+      <div style="display:flex;align-items:center;gap:11px;padding:11px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:8px;margin-bottom:9px;cursor:pointer;transition:all .2s" onmouseenter="this.style.background='rgba(255,255,255,.06)'" onmouseleave="this.style.background='rgba(255,255,255,.03)'">
+        <div style="width:8px;height:8px;border-radius:50%;background:${c.status==='live'?'#e94560':c.status==='upcoming'?'#f5a623':'rgba(255,255,255,.25)'};flex-shrink:0${c.status==='live'?';animation:pdotlive 1.5s infinite':''}"></div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.title}</div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:2px">${c.date} • ${c.time} • ${c.grade}</div>
+        </div>
+        ${c.zoom||c.meet ? `<button class="btn bz bxs" onclick="joinClass(${c.id})"><i class="fas fa-sign-in-alt"></i></button>` : ''}
+      </div>`).join('');
+  }
+  const hn = document.getElementById('home-notice');
+  if (hn) {
+    hn.innerHTML = DB.notices.slice(0,3).map(n => `
+      <div class="nitem ${n.priority==='urgent'?'urgent':''}">
+        <div><div class="ndate">${n.date}</div><div class="ntitle">${n.title}</div><div class="nbody">${n.body}</div></div>
+      </div>`).join('');
+  }
+}
+
+/* ════ RENDER SUBJECTS ════ */
+function renderSubjects(filter) {
+  const g = document.getElementById('subjgrid');
+  if (!g) return;
+  const items = filter === 'all' ? DB.subjects : DB.subjects.filter(s => s.cat === filter || s.cat === 'all');
+  g.innerHTML = items.map(s => `
+    <div class="sjcard">
+      <div class="sji" style="background:${s.color}">${s.icon}</div>
+      <span class="sjtag">${s.tag}</span>
+      <h3>${s.name}</h3>
+      <p>${s.class}</p>
+      <div class="pbar"><div class="pfill" style="width:0%" data-w="${s.progress}%"></div></div>
+    </div>`).join('');
+  setTimeout(() => {
+    g.querySelectorAll('.pfill').forEach(b => b.style.width = b.dataset.w);
+  }, 100);
+}
+
+function filtSub(f, btn) {
+  document.querySelectorAll('.ctab').forEach(b => b.classList.remove('act'));
+  btn.classList.add('act');
+  renderSubjects(f);
+}
+
+/* ════ RENDER LIVE CLASSES ════ */
+function renderLiveClasses() {
+  const el = document.getElementById('live-list');
+  if (!el) return;
+  if (!DB.liveClasses.length) {
+    el.innerHTML = '<div class="empty"><i class="fas fa-calendar-times"></i><p>কোনো ক্লাস নির্ধারিত নেই</p></div>';
+    return;
+  }
+  el.innerHTML = DB.liveClasses.map(c => `
+    <div class="lci">
+      <div class="lcidot ${c.status==='live'?'dotlive':c.status==='upcoming'?'dotup':'dotsched'}"></div>
+      <div class="lciinfo">
+        <div class="lcititle">${c.title}</div>
+        <div class="lcimeta">${c.teacher} • ${c.date} ${c.time} • ${c.grade}</div>
+      </div>
+      <div class="lciact">
+        ${c.zoom ? `<button class="btn bz bxs" onclick="openLink('${c.zoom}')"><i class="fas fa-video"></i> Zoom</button>` : ''}
+        ${c.meet ? `<button class="btn bm bxs" onclick="openLink('${c.meet}')"><i class="fab fa-google"></i> Meet</button>` : ''}
+        <button class="btn bda bxs" onclick="delClass(${c.id})" title="মুছুন"><i class="fas fa-trash"></i></button>
+      </div>
+    </div>`).join('');
+}
+
+function delClass(id) {
+  DB.liveClasses = DB.liveClasses.filter(c => c.id !== id);
+  renderLiveClasses();
+  renderHome();
+  toast('ক্লাস মুছে ফেলা হয়েছে','warn');
+}
+
+function joinClass(id) {
+  const c = DB.liveClasses.find(x => x.id === id);
+  if (!c) return;
+  if (c.zoom) openLink(c.zoom);
+  else if (c.meet) openLink(c.meet);
+}
+
+function openLink(url) {
+  if (!url) { toast('লিংক পাওয়া যায়নি','err'); return; }
+  window.open(url, '_blank');
+  toast('ক্লাসে যোগ দেওয়া হচ্ছে...');
+}
+
+function joinManual(type) {
+  const val = document.getElementById(type === 'zoom' ? 'mzoom' : 'mmeet').value.trim();
+  if (!val) { toast('লিংক বা ID লিখুন','err'); return; }
+  let url = val;
+  if (!val.startsWith('http')) {
+    url = type === 'zoom' ? 'https://zoom.us/j/' + val.replace(/\D/g,'') : 'https://meet.google.com/' + val;
+  }
+  window.open(url, '_blank');
+  toast(type === 'zoom' ? 'Zoom-এ যোগ দেওয়া হচ্ছে...' : 'Google Meet-এ যোগ দেওয়া হচ্ছে...');
+}
+
+function joinTech(type) {
+  const val = document.getElementById(type === 'zoom' ? 'tmzoom' : 'tmmeet').value.trim();
+  if (!val) { toast('Link or ID required','err'); return; }
+  let url = val;
+  if (!val.startsWith('http')) {
+    url = type === 'zoom' ? 'https://zoom.us/j/' + val.replace(/\D/g,'') : 'https://meet.google.com/' + val;
+  }
+  window.open(url, '_blank');
+  toast('Joining session...');
+}
+
+function switchJTab(id, btn) {
+  const parent = btn.closest('.card') || btn.closest('.atc');
+  if (!parent) return;
+  parent.querySelectorAll('.jtab').forEach(t => t.classList.remove('act'));
+  btn.classList.add('act');
+  const panels = parent.querySelectorAll('.jpanel');
+  panels.forEach(p => p.classList.add('hidden'));
+  const target = parent.querySelector('#' + id) || document.getElementById(id);
+  if (target) target.classList.remove('hidden');
+}
+
+/* ════ NOTES ════ */
+const fileIcons = {pdf:'<i class="fas fa-file-pdf"></i>',doc:'<i class="fas fa-file-word"></i>',img:'<i class="fas fa-image"></i>',zip:'<i class="fas fa-file-archive"></i>',cod:'<i class="fas fa-file-code"></i>'};
+const fileClasses = {pdf:'fpdf',doc:'fdoc',img:'fimg',zip:'fzip',cod:'fcod'};
+
+function renderNotes() {
+  const sf = document.getElementById('nsfilt')?.value || 'all';
+  const tf = document.getElementById('ntfilt')?.value || 'all';
+  const items = DB.notes.filter(n =>
+    (sf === 'all' || n.subject === sf) && (tf === 'all' || n.type === tf)
+  );
+  renderFileGrid('notes-grid', items);
+}
+
+function filtNotes() { renderNotes(); }
+
+function renderTechNotes() {
+  const sf = document.getElementById('tnfilt')?.value || 'all';
+  const items = DB.techNotes.filter(n => sf === 'all' || n.subject === sf);
+  renderFileGrid('technotes-grid', items);
+}
+
+function filtTN() { renderTechNotes(); }
+
+function renderFileGrid(id, items) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (!items.length) { el.innerHTML = '<div class="empty" style="grid-column:1/-1"><i class="fas fa-folder-open"></i><p>কোনো ফাইল পাওয়া যায়নি</p></div>'; return; }
+  el.innerHTML = items.map(f => `
+    <div class="fcard2">
+      <div style="display:flex;align-items:center;gap:11px">
+        <div class="fico ${fileClasses[f.type]||'fcod'}">${fileIcons[f.type]||'<i class="fas fa-file"></i>'}</div>
+        <div>
+          <div class="fname">${f.name}</div>
+          <div class="fmeta">${f.subject} • ${f.date}</div>
+        </div>
+      </div>
+      <p style="font-size:12px;color:var(--muted)">${f.desc}</p>
+      <div class="fact">
+        <a href="${f.link}" target="_blank"><button class="btn bp bxs"><i class="fas fa-download"></i> Download</button></a>
+        <a href="${f.link}" target="_blank"><button class="btn bgh bxs"><i class="fas fa-eye"></i> Preview</button></a>
+      </div>
+    </div>`).join('');
+}
+
+/* ════ NOTICE ════ */
+function renderNoticeFull() {
+  const el = document.getElementById('notice-full');
+  if (!el) return;
+  el.innerHTML = DB.notices.map((n, i) => `
+    <div class="nitem ${n.priority==='urgent'?'urgent':''}">
+      <div style="flex:1">
+        <div class="ndate">${n.date}</div>
+        <div class="ntitle">${n.title}</div>
+        <div class="nbody">${n.body}</div>
+        <span class="npbadge ${n.priority==='urgent'?'npurg':n.priority==='important'?'npimp':'npnorm'}">
+          ${n.priority==='urgent'?'জরুরি':n.priority==='important'?'গুরুত্বপূর্ণ':'সাধারণ'}
+        </span>
+      </div>
+      <button class="btn bda bxs" onclick="delNotice(${i})" style="align-self:flex-start"><i class="fas fa-trash"></i></button>
+    </div>`).join('');
+  document.getElementById('nbadge').textContent = DB.notices.length;
+}
+
+function delNotice(i) {
+  DB.notices.splice(i, 1);
+  renderNoticeFull();
+  renderHome();
+  toast('নোটিশ মুছে ফেলা হয়েছে','warn');
+}
+
+function addNotice() {
+  const t = document.getElementById('nnt').value.trim();
+  const b = document.getElementById('nnb').value.trim();
+  if (!t) { toast('শিরোনাম লিখুন','err'); return; }
+  DB.notices.unshift({title:t, body:b, date:todayBN(), priority:'normal'});
+  document.getElementById('nnt').value = '';
+  document.getElementById('nnb').value = '';
+  closeMo('mo-notice');
+  renderNoticeFull();
+  renderHome();
+  toast('নোটিশ যোগ হয়েছে!');
+}
+
+/* ════ TECH COURSES ════ */
+function renderTechCourses(cat) {
+  const items = cat === 'all' ? DB.techCourses : DB.techCourses.filter(c => c.cat === cat);
+  const el = document.getElementById('tc-grid');
+  if (!el) return;
+  el.innerHTML = items.map(c => `
+    <div class="tcc">
+      <div class="tcci">${c.icon}</div>
+      <div>
+        <div class="tccn">${c.name}</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px">${c.dur}</div>
+      </div>
+      <div class="tccd">${c.desc}</div>
+      <div class="tccm">
+        ${c.tags.map(t => `<span class="tcctag">${t}</span>`).join('')}
+        <span class="tcclvl ${c.level==='Beginner'?'lvlb':c.level==='Intermediate'?'lvli':'lvla'}">${c.level}</span>
+      </div>
+      <button class="btn bc wf" onclick="toast('শীঘ্রই আসছে — Enroll সিস্টেম চালু হবে!')">
+        <i class="fas fa-rocket"></i> Enroll Now
+      </button>
+    </div>`).join('');
+}
+
+function filtTC(cat, btn) {
+  document.querySelectorAll('.tftag').forEach(b => b.classList.remove('act'));
+  btn.classList.add('act');
+  renderTechCourses(cat);
+}
+
+/* ════ TECH LIVE ════ */
+function renderTechLive() {
+  const el = document.getElementById('tech-live-list');
+  if (!el) return;
+  const techLive = DB.liveClasses.filter(c => ['Python','JavaScript','React','AI/ML'].includes(c.subject));
+  if (!techLive.length) {
+    el.innerHTML = '<div class="empty"><i class="fas fa-terminal"></i><p>No active coding sessions</p></div>';
+    return;
+  }
+  el.innerHTML = techLive.map(c => `
+    <div class="lci">
+      <div class="lcidot ${c.status==='live'?'dotlive':'dotup'}"></div>
+      <div class="lciinfo"><div class="lcititle">${c.title}</div><div class="lcimeta">${c.teacher} • ${c.time}</div></div>
+      <div class="lciact">
+        ${c.zoom ? `<button class="btn bz bxs" onclick="openLink('${c.zoom}')"><i class="fas fa-video"></i></button>` : ''}
+        ${c.meet ? `<button class="btn bm bxs" onclick="openLink('${c.meet}')"><i class="fab fa-google"></i></button>` : ''}
+      </div>
+    </div>`).join('');
+}
+
+/* ════ EXAM ════ */
+function createExam() {
+  const name = document.getElementById('exname').value.trim();
+  const sub  = document.getElementById('exsub').value;
+  const date = document.getElementById('exdate').value;
+  const total = document.getElementById('extotal').value;
+  if (!name || !sub) { toast('নাম ও বিষয় লিখুন','err'); return; }
+  const el = document.getElementById('exam-list');
+  const item = document.createElement('div');
+  item.className = 'eitem';
+  item.innerHTML = `<div><div class="eititle">${name}</div><div class="eimeta">${date ? new Date(date).toLocaleDateString('bn-BD') : 'তারিখ নেই'} • ${sub} • পূর্ণমান: ${total||'N/A'}</div></div><span class="sbadge sbnew">নতুন</span>`;
+  el.prepend(item);
+  ['exname','exsub','exdate','extime','extotal','exdesc','exlink'].forEach(id => { const e=document.getElementById(id); if(e) e.value=''; });
+  toast('পরীক্ষা তৈরি হয়েছে!');
+}
+
+/* ════ RESULTS ════ */
+function addResult() {
+  const n = document.getElementById('rn').value.trim();
+  const s = document.getElementById('rs').value;
+  const e = document.getElementById('re').value.trim();
+  const m = parseInt(document.getElementById('rm').value);
+  const t = parseInt(document.getElementById('rt').value);
+  if (!n || !m || !t) { toast('সব তথ্য পূরণ করুন','err'); return; }
+  const pct = Math.round(m/t*100);
+  const grade = pct>=80?'A+':pct>=70?'A':pct>=60?'B':'C';
+  const gcls  = pct>=80?'gAp':pct>=70?'gA':'gC';
+  const tbody = document.getElementById('res-body');
+  const row = document.createElement('tr');
+  row.innerHTML = `<td>${n}</td><td>${s}</td><td>${e||'পরীক্ষা'}</td><td>${m}</td><td>${t}</td><td>${pct}%</td><td><span class="grade ${gcls}">${grade}</span></td>`;
+  tbody.prepend(row);
+  closeMo('mo-result');
+  ['rn','re','rm','rt'].forEach(id => document.getElementById(id).value='');
+  toast('রেজাল্ট যোগ হয়েছে!');
+}
+
+/* ════ PAYMENT ════ */
+function openPayApp(type) {
+  const num = '01789592542';
+  const intl = '8801789592542';
+  const apps = {
+    bkash:  `bkash://send?mobile=${intl}&amount=`,
+    nagad:  `nagad://send?mobile=${intl}&amount=`,
+    rocket: `rocket://send?mobile=${intl}&amount=`,
+  };
+  // Try app deep link first
+  const deepLink = apps[type];
+  const webLinks = {
+    bkash:  'https://www.bkash.com/send-money',
+    nagad:  'https://nagad.com.bd/',
+    rocket: 'https://www.dutchbanglabank.com/rocket/rocket.html',
+  };
+  const names = {bkash:'bKash',nagad:'Nagad',rocket:'Rocket'};
+
+  // Copy number to clipboard
+  navigator.clipboard.writeText(num).catch(()=>{});
+
+  // Try to open app, fallback to web
+  const tryApp = window.open(deepLink, '_blank');
+  setTimeout(() => {
+    // If app not installed, open web version
+    toast(`${names[type]} অ্যাপ খুলছে... নম্বর কপি হয়েছে: ${num}`);
+  }, 300);
+
+  // Also open web link as fallback
+  window.open(webLinks[type], '_blank');
+}
+
+function cpyPayNum() {
+  navigator.clipboard.writeText('01789592542')
+    .then(() => toast('নম্বর কপি হয়েছে: 01789-592542'))
+    .catch(() => toast('নম্বর: 01789-592542 — কপি করুন'));
+}
+
+/* ════ CONTACT ════ */
+function sendContact() {
+  const n = document.getElementById('cn').value.trim();
+  const msg = document.getElementById('cmsg').value.trim();
+  const s = document.getElementById('cs').value.trim();
+  const p = document.getElementById('cp').value.trim();
+  const sub = document.getElementById('csu').value;
+  if (!n || !msg) { toast('নাম ও বার্তা লিখুন','err'); return; }
+  const email = 'chowdhurysimanto2004@gmail.com';
+  const body = encodeURIComponent(`নাম: ${n}\nছাত্র/ছাত্রী: ${s}\nফোন: ${p}\n\nবার্তা:\n${msg}`);
+  const subj = encodeURIComponent(sub || 'যোগাযোগ - Simanto\'s Academy');
+  window.location.href = `mailto:${email}?subject=${subj}&body=${body}`;
+  toast('ইমেইল অ্যাপ খুলছে...');
+}
+
+/* ════ COPY ════ */
+function cpyVal(id) {
+  const el = document.getElementById(id);
+  if (!el?.value) { toast('কোনো লিংক নেই','err'); return; }
+  navigator.clipboard.writeText(el.value)
+    .then(() => toast('লিংক কপি হয়েছে!'))
+    .catch(() => { el.select(); document.execCommand('copy'); toast('কপি হয়েছে!'); });
+}
+
+function cpyBoth() {
+  const z = document.getElementById('szoom').value;
+  const m = document.getElementById('smeet').value;
+  if (!z && !m) { toast('কোনো লিংক নেই','err'); return; }
+  let txt = 'ক্লাসে যোগ দিন:\n';
+  if (z) txt += 'Zoom: ' + z + '\n';
+  if (m) txt += 'Google Meet: ' + m;
+  navigator.clipboard.writeText(txt)
+    .then(() => toast('ক্লাস লিংক কপি হয়েছে!'))
+    .catch(() => toast('কপি সম্পন্ন!'));
+}
+
+/* ════ ADMIN ════ */
+function openAdmin() { document.getElementById('adm').classList.add('on'); }
+function closeAdmin() { document.getElementById('adm').classList.remove('on'); }
+
+document.getElementById('adm').addEventListener('click', function(e) {
+  if (e.target === this) closeAdmin();
+});
+
+function switchATab(id, btn) {
+  document.querySelectorAll('.adm-panel .atc').forEach(t => t.classList.add('hidden'));
+  document.querySelectorAll('.adm-panel .atab').forEach(t => t.classList.remove('act'));
+  document.getElementById(id).classList.remove('hidden');
+  btn.classList.add('act');
+}
+
+function adminAddClass() {
+  const title   = document.getElementById('a-title').value.trim();
+  const teacher = document.getElementById('a-teacher').value.trim();
+  const sub     = document.getElementById('a-sub').value;
+  const date    = document.getElementById('a-date').value;
+  const time    = document.getElementById('a-time').value;
+  const zoom    = document.getElementById('a-zoom').value.trim();
+  const meet    = document.getElementById('a-meet').value.trim();
+  const grade   = document.getElementById('a-grade').value.trim();
+  if (!title) { toast('ক্লাসের শিরোনাম লিখুন','err'); return; }
+
+  const newClass = {
+    id: Date.now(), title, teacher, subject: sub, grade: grade || sub,
+    date: date ? new Date(date).toLocaleDateString('bn-BD') : 'আজ',
+    time: time || '—', zoom, meet, status: 'upcoming'
+  };
+  DB.liveClasses.unshift(newClass);
+
+  // Show in admin panel
+  const el = document.getElementById('adm-class-list');
+  const item = document.createElement('div');
+  item.className = 'adm-ci';
+  item.innerHTML = `
+    <div>
+      <div class="adm-ci-t">${title}</div>
+      <div class="adm-ci-m">${sub} • ${newClass.date} ${time} • ${grade||''}</div>
+      <div style="font-size:11px;margin-top:4px;color:var(--muted)">
+        ${zoom ? `<span style="color:#2D8CFF"><i class="fas fa-video"></i> Zoom</span> ` : ''}
+        ${meet ? `<span style="color:#00897B"><i class="fab fa-google"></i> Meet</span>` : ''}
+      </div>
+    </div>
+    <button class="btn bda bxs" onclick="this.closest('.adm-ci').remove()"><i class="fas fa-trash"></i></button>`;
+  el.prepend(item);
+
+  ['a-title','a-zoom','a-meet','a-grade'].forEach(id => { const e=document.getElementById(id); if(e) e.value=''; });
+  renderLiveClasses();
+  renderHome();
+  toast('ক্লাস যোগ ও আপডেট হয়েছে!');
+}
+
+function adminUpload() {
+  const name = document.getElementById('af-name').value.trim();
+  const sub  = document.getElementById('af-sub').value;
+  const type = document.getElementById('af-type').value;
+  const desc = document.getElementById('af-desc').value.trim();
+  const link = document.getElementById('af-link').value.trim();
+  if (!name) { toast('ফাইলের নাম লিখুন','err'); return; }
+
+  const newFile = {name, subject:sub, type, desc:desc||sub, date:todayBN(), link:link||'#'};
+  DB.notes.unshift(newFile);
+  DB.techNotes.unshift(newFile);
+
+  const el = document.getElementById('adm-file-list');
+  const item = document.createElement('div');
+  item.className = 'adm-ci';
+  item.innerHTML = `
+    <div>
+      <div class="adm-ci-t">${fileIcons[type]||'📄'} ${name}</div>
+      <div class="adm-ci-m">${sub} • ${type.toUpperCase()} • ${todayBN()}</div>
+    </div>
+    <button class="btn bda bxs" onclick="this.closest('.adm-ci').remove()"><i class="fas fa-trash"></i></button>`;
+  el.prepend(item);
+
+  ['af-name','af-desc','af-link'].forEach(id => { const e=document.getElementById(id); if(e) e.value=''; });
+  toast('ফাইল আপলোড হয়েছে!');
+}
+
+function adminAddCourse() {
+  const name = document.getElementById('ac-name').value.trim();
+  const cat  = document.getElementById('ac-cat').value;
+  const level= document.getElementById('ac-level').value;
+  const dur  = document.getElementById('ac-dur').value.trim();
+  const desc = document.getElementById('ac-desc').value.trim();
+  if (!name) { toast('Course name required','err'); return; }
+  const icons = {web:'🌐',backend:'🟢',system:'⚙️',ai:'🤖'};
+  DB.techCourses.unshift({name, cat, icon:icons[cat]||'💻', desc:desc||name, tags:[name,cat], level, dur:dur||'TBA'});
+  ['ac-name','ac-dur','ac-desc'].forEach(id => { const e=document.getElementById(id); if(e) e.value=''; });
+  toast('Course যোগ হয়েছে!');
+}
+
+function adminAddStudent() {
+  const name  = document.getElementById('as-name').value.trim();
+  const phone = document.getElementById('as-phone').value.trim();
+  const cls   = document.getElementById('as-class').value;
+  const sub   = document.getElementById('as-sub').value.trim();
+  if (!name) { toast('নাম লিখুন','err'); return; }
+  const tbody = document.getElementById('students-body');
+  const row = document.createElement('tr');
+  const num = tbody.children.length + 1;
+  row.innerHTML = `<td>${num}</td><td>${name}</td><td>${phone||'—'}</td><td>${cls}</td><td>${sub||'—'}</td><td><button class="btn bda bxs" onclick="this.closest('tr').remove()"><i class="fas fa-trash"></i></button></td>`;
+  tbody.prepend(row);
+  ['as-name','as-phone','as-sub'].forEach(id => { const e=document.getElementById(id); if(e) e.value=''; });
+  toast('স্টুডেন্ট যোগ হয়েছে!');
+}
+
+function adminNotice() {
+  const t = document.getElementById('an-title').value.trim();
+  const b = document.getElementById('an-text').value.trim();
+  const p = document.getElementById('an-pri').value;
+  if (!t) { toast('শিরোনাম লিখুন','err'); return; }
+  DB.notices.unshift({title:t, body:b, date:todayBN(), priority:p});
+  ['an-title','an-text'].forEach(id => { const e=document.getElementById(id); if(e) e.value=''; });
+  if (currentPage === 'notice') renderNoticeFull();
+  renderHome();
+  document.getElementById('nbadge').textContent = DB.notices.length;
+  toast('নোটিশ প্রকাশিত হয়েছে!');
+}
+
+function handleFiles(inp) {
+  if (!inp.files.length) return;
+  const names = Array.from(inp.files).map(f => f.name).join(', ');
+  toast('নির্বাচিত ফাইল: ' + names.substring(0,40) + (names.length > 40 ? '...' : ''));
+}
+
+/* ════ MODAL ════ */
+function openMo(id) { document.getElementById(id).classList.add('on'); }
+function closeMo(id) { document.getElementById(id).classList.remove('on'); }
+document.querySelectorAll('.mo').forEach(m => {
+  m.addEventListener('click', function(e) { if (e.target === this) this.classList.remove('on'); });
+});
+
+/* ════ TOAST ════ */
+let toastTimer;
+function toast(msg, type='ok') {
+  const el = document.getElementById('toast');
+  const ico = document.getElementById('ticon');
+  const tmsg = document.getElementById('tmsg');
+  tmsg.textContent = msg;
+  el.className = 'toast' + (type==='err'?' terr':type==='warn'?' twarn':'');
+  ico.className = type==='err' ? 'fas fa-exclamation-circle' : type==='warn' ? 'fas fa-info-circle' : 'fas fa-check-circle';
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('on'), 3200);
+}
+
+/* ════ HELPERS ════ */
+function todayBN() {
+  return new Date().toLocaleDateString('bn-BD', {day:'numeric',month:'long',year:'numeric'});
+}
+
+/* ════ KEYBOARD ════ */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.mo').forEach(m => m.classList.remove('on'));
+    document.getElementById('adm').classList.remove('on');
+    document.getElementById('sidebar').classList.remove('on');
+    document.getElementById('sbo').classList.remove('on');
+  }
+});
+
+/* ════ INIT ════ */
+(function init() {
+  nav('home');
+  // Build notice badge
+  document.getElementById('nbadge').textContent = DB.notices.length;
+})();
+</script>
+</body>
+</html>
